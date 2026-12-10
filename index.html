@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="tc-build" content="20261210140923">
+<meta name="tc-build" content="20261210142241">
 <title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07050f;--surf:rgba(22,16,46,.72);--surf2:rgba(30,22,60,.85);--line:rgba(167,139,250,.18);--line2:rgba(167,139,250,.34);--ink:#f2ecff;--mut:#a79ad0;--mut2:#7c6fa8;--vio2:#a78bfa;--cyan:#22d3ee;--mag:#ff3da6;--amb:#ffb020;--grn:#3ddc84;--red:#ff4d5e;--th:270;--shift:0deg;--appH:100dvh;--gm:linear-gradient(135deg,#8b5cf6,#d946ef 55%,#ff3da6);--gc:linear-gradient(135deg,#22d3ee,#4da3ff);--ga:linear-gradient(135deg,#ffb020,#ff3da6);--gg:linear-gradient(135deg,#3ddc84,#22d3ee)}
@@ -326,7 +327,7 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 <section id="view-up" class="panel"><div class="phead"><h2>Улучшения</h2><span class="chip">ШАХТА</span></div><div class="scroll"><div class="prest"><div class="ph"><svg class="ic"><use href="#i-crown"/></svg><b>Переплавка</b></div><p id="prestDesc">Дойди до <b>Ур. 6</b>: каждый осколок даёт <b>+20%</b> ко всей добыче навсегда.</p><button class="pbtn" id="prestBtn" type="button" disabled>Достигни Ур. 6</button></div><div id="upList"></div></div></section>
 <section id="view-net" class="panel"><div class="phead"><h2>Лига</h2><span class="chip" id="lbMode">СВЯЗЬ…</span><span class="dot" style="margin-left:auto"></span><button class="mini" id="lbInfo" type="button">?</button></div>
 <div class="profile"><div class="ava" id="meAva"><span class="inner">Т</span></div><div class="pi"><b id="meName">Шахтёр</b><span id="meTitle">Новичок шахты</span></div><div class="pstats"><div class="pstat"><b id="stTaps">0</b><span>ТАПОВ</span></div><div class="pstat"><b id="stBreaks">0</b><span>РАЗЛОМ</span></div><div class="pstat"><b id="stPrest">0</b><span>ОСКОЛК</span></div></div></div>
-<div class="seg" id="lbSeg" style="flex:none;display:flex;gap:5px;background:rgba(8,5,18,.6);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px"><button data-lb="season" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11.5px;font-weight:800;color:#e9defc;background:var(--gm)">Сезон</button><button data-lb="all" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11.5px;font-weight:800;color:var(--mut2)">Всё время</button></div>
+<div id="lbSeg" style="flex:none;display:flex;gap:5px;background:rgba(8,5,18,.6);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px"><button data-lb="season" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11.5px;font-weight:800;color:#e9defc;background:var(--gm)">Сезон</button><button data-lb="all" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11.5px;font-weight:800;color:var(--mut2)">Всё время</button></div>
 <div id="podium"></div><div class="scroll"><div id="leagueList"></div></div>
 <div class="netfoot"><div id="mePin"><span class="mr" id="meRank">#1</span><span id="mePinLbl">Твоя позиция</span><span class="ms"><svg class="ic gemc"><use href="#i-gem"/></svg><span id="meScore">0</span></span></div><div id="syncLine"><svg class="ic"><use href="#i-cloud"/></svg><span id="syncTxt">Подключение…</span></div></div>
 </section>
@@ -335,7 +336,7 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 </div>
 <div id="rw"><div class="rwCard">
 <div class="rwHead"><div class="mic"><svg class="ic"><use href="#i-gift"/></svg></div><h3>Награды сезона</h3><button class="mx" id="rwClose" type="button"><svg class="ic"><use href="#i-x"/></svg></button></div>
-<div class="seg" id="rwSeg" style="display:flex;gap:5px;background:rgba(8,5,18,.6);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:11px"><button data-rw="season" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:#e9defc;background:var(--gm)">Сезон</button><button data-rw="style" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:var(--mut2)">Стиль</button><button data-rw="partner" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:var(--mut2)">Партнёры</button><button data-rw="hof" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:var(--mut2)">Зал славы</button></div>
+<div id="rwSeg" style="display:flex;gap:5px;background:rgba(8,5,18,.6);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:11px"><button data-rw="season" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:#e9defc;background:var(--gm)">Сезон</button><button data-rw="style" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:var(--mut2)">Стиль</button><button data-rw="partner" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:var(--mut2)">Партнёры</button><button data-rw="hof" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:var(--mut2)">Зал славы</button></div>
 <div class="scroll" id="rwBody"></div>
 </div></div>
 <div id="toasts"></div><div id="modal"><div class="mcard" id="modalCard"></div></div><div class="grain"></div>
@@ -353,7 +354,7 @@ function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;r
 function ini(n){var w=String(n).replace(/[^\p{L}\p{N} ]/gu,'').trim().split(/\s+/);return(((w[0]||'?')[0]||'?')+(w[1]?w[1][0]:'')).toUpperCase()}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function eb(x){var c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
-var DESK=function(){return innerWidth>=1240};
+var DESK=function(){return window.innerWidth>=1240};
 var SEASON_EPOCH=Date.UTC(2026,0,5),SEASON_LEN=14*864e5;
 function curSeason(){return Math.max(0,Math.floor((Date.now()-SEASON_EPOCH)/SEASON_LEN))}
 function seasonEnd(){return SEASON_EPOCH+(curSeason()+1)*SEASON_LEN}
@@ -420,7 +421,7 @@ function playerPhoto(){var u=tgUser();return(u&&u.photo_url)?String(u.photo_url)
 function tgBoot(){if(!tg)return;try{tg.ready();tg.expand()}catch(e){}try{tg.setBackgroundColor('#07050f');tg.setHeaderColor('#0d0a1e')}catch(e){}try{if(tg.disableVerticalSwipes)tg.disableVerticalSwipes()}catch(e){}try{if(tg.requestFullscreen&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0'))tg.requestFullscreen()}catch(e){}try{if(tg.BackButton)tg.BackButton.onClick(function(){if(modalOpen)closeModal();else if(rwOpen)closeRewards()})}catch(e){}try{if(tg.onEvent)tg.onEvent('viewportChanged',setAppH)}catch(e){}cloudOK=!!(tg.CloudStorage&&(!tg.isVersionAtLeast||tg.isVersionAtLeast('6.9')))}
 function hap(k){if(!isTG||!S.haptic)return;try{if(k==='ok')tg.HapticFeedback.notificationOccurred('success');else if(k==='err')tg.HapticFeedback.notificationOccurred('error');else tg.HapticFeedback.impactOccurred(k)}catch(e){}}
 var lastHap=0;function hapTap(){var n=performance.now();if(n-lastHap>50){lastHap=n;hap('light')}}
-function setAppH(){var h=innerHeight;try{if(tg&&tg.viewportStableHeight>0)h=tg.viewportStableHeight}catch(e){}if(window.visualViewport&&visualViewport.height>0)h=Math.min(h,visualViewport.height);document.documentElement.style.setProperty('--appH',h+'px');if(DESK()){mineVisible=true;netVisible=true}sizeAll()}
+function setAppH(){var h=window.innerHeight;try{if(tg&&tg.viewportStableHeight>0)h=tg.viewportStableHeight}catch(e){}if(window.visualViewport&&window.visualViewport.height>0)h=Math.min(h,window.visualViewport.height);document.documentElement.style.setProperty('--appH',h+'px');if(DESK()){mineVisible=true;netVisible=true}sizeAll()}
 function saveLocal(){try{S.lastSeen=Date.now();localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
 function cloudSave(){if(!isTG||!cloudOK)return;var n=Date.now();if(n-lastCloud<9000){if(!cloudTimer)cloudTimer=setTimeout(function(){cloudTimer=null;cloudSave()},9000-(n-lastCloud));return}lastCloud=n;try{tg.CloudStorage.setItem(SAVE,JSON.stringify(S),function(){})}catch(e){}}
 function saveAll(){saveLocal();cloudSave();dirty=false}
@@ -472,15 +473,15 @@ var sfx={tap:function(h,cr){var f=440+h*3.4+rand(-18,18);tone(f,.09,'triangle',.
 function startAmb(){if(!AC||ambOn)return;ambOn=true;var g=AC.createGain();g.gain.value=.035;var fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=320;[55,82.5,110.3].forEach(function(f){var o=AC.createOscillator();o.type='sine';o.frequency.value=f;o.detune.value=rand(-6,6);o.connect(fl);o.start()});var lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.07;lg.gain.value=.015;lfo.connect(lg);lg.connect(g.gain);lfo.start();fl.connect(g);g.connect(master)}
 function updateSoundUI(){$('sndUse').setAttribute('href',S.sound?'#i-snd':'#i-mute');$('btnSound').classList.toggle('off',!S.sound);if(master)master.gain.value=S.sound?1:0;var sw=$('swSound');if(sw)sw.checked=S.sound}
 function toggleSound(v){S.sound=v;markDirty();updateSoundUI();if(v){audioInit();resumeAudio()}saveLocal()}
-addEventListener('pointerdown',function(){audioInit();resumeAudio()},{capture:true});
+window.addEventListener('pointerdown',function(){audioInit();resumeAudio()},{capture:true});
 var cvG=$('cvGame'),ctxG=cvG.getContext('2d'),cvB=$('cvBg'),ctxB=cvB.getContext('2d');
 var gW=0,gH=0,bW=0,bH=0,DPR=1;
 var QCFG={low:{dpr:1,max:140,motes:26,orbit:false},med:{dpr:1.5,max:320,motes:48,orbit:true},high:{dpr:2,max:620,motes:72,orbit:true}};
 var parts=[],motes=[],pul=0,growT=1,shakeT=0,tilt=0,tiltTgt=0,heat=0,lastTapT=0,resT=0,turboT=0,dispGems=0;
 var crackPaths=[],nextTw=0,ringAcc=0,emberAcc=0,mineVisible=true,netVisible=false;
-function sizeAll(){var q=QCFG[S.q]||QCFG.high;DPR=Math.min(devicePixelRatio||1,q.dpr);var st=$('stage'),w=st.clientWidth,h=st.clientHeight;if(w>0&&h>0){gW=w;gH=h;cvG.width=Math.round(w*DPR);cvG.height=Math.round(h*DPR);ctxG.setTransform(DPR,0,0,DPR,0,0)}bW=innerWidth;bH=innerHeight;var bd=Math.min(DPR,1.5);cvB.width=Math.round(bW*bd);cvB.height=Math.round(bH*bd);ctxB.setTransform(bd,0,0,bd,0,0);var t2=q.motes;while(motes.length<t2)motes.push({x:rand(0,bW),y:rand(0,bH),r:rand(.6,2.2),v:rand(4,14),tw:rand(0,6.28),ho:rand(-30,30)});motes.length=t2}
+function sizeAll(){var q=QCFG[S.q]||QCFG.high;DPR=Math.min(window.devicePixelRatio||1,q.dpr);var st=$('stage');if(!st)return;var w=st.clientWidth,h=st.clientHeight;if(w>0&&h>0){gW=w;gH=h;cvG.width=Math.round(w*DPR);cvG.height=Math.round(h*DPR);ctxG.setTransform(DPR,0,0,DPR,0,0)}bW=window.innerWidth;bH=window.innerHeight;var bd=Math.min(DPR,1.5);cvB.width=Math.round(bW*bd);cvB.height=Math.round(bH*bd);ctxB.setTransform(bd,0,0,bd,0,0);var t2=q.motes;while(motes.length<t2)motes.push({x:rand(0,bW),y:rand(0,bH),r:rand(.6,2.2),v:rand(4,14),tw:rand(0,6.28),ho:rand(-30,30)});motes.length=t2}
 if(window.ResizeObserver)new ResizeObserver(function(){sizeAll()}).observe($('stage'));
-addEventListener('resize',setAppH);if(window.visualViewport)visualViewport.addEventListener('resize',setAppH);
+window.addEventListener('resize',setAppH);if(window.visualViewport)window.visualViewport.addEventListener('resize',setAppH);
 var P={t:[0,-1.02],ls:[-.4,-.52],rs:[.4,-.52],lm:[-.5,.1],rm:[.5,.1],lb:[-.28,.68],rb:[.28,.68],b:[0,1.04],c0:[.04,-.9],c1:[.07,.08],c2:[.02,.66]};
 var FACES=[{p:['t','ls','c0'],l:.95},{p:['t','c0','rs'],l:.55},{p:['ls','lm','c1','c0'],l:.78},{p:['c0','c1','rm','rs'],l:.4},{p:['lm','lb','c2','c1'],l:.62},{p:['c1','c2','rb','rm'],l:.3},{p:['lb','b','c2'],l:.85},{p:['c2','b','rb'],l:.48}];
 var OUT=['t','rs','rm','rb','b','lb','lm','ls'];
@@ -552,7 +553,7 @@ $('rwSeg').addEventListener('click',function(e){var b=e.target.closest('[data-rw
 function renderRewards(){var b=$('rwBody');if(rwSec==='season')b.innerHTML=viewSeason();else if(rwSec==='style')b.innerHTML=viewStyle();else if(rwSec==='partner')b.innerHTML=viewPartner();else b.innerHTML=viewHof()}
 function viewSeason(){var left=Math.max(0,seasonEnd()-Date.now()),prog=1-left/SEASON_LEN;
 var h='<div class="seasonHero"><div class="sr"><span class="sn">СЕЗОН '+(curSeason()+1)+'</span><span class="sd">до конца '+dhms(left)+'</span></div><div class="spv">'+fmt(S.sp)+'</div><div class="spl">ОЧКОВ СЕЗОНА</div><div class="track"><div class="fill" id="seasonFill" style="transform:scaleX('+clamp(prog,0,1)+')"></div></div></div>';
-h+='<div class="keepNote"><b>Прогресс не сбрасывается.</b> Между сезонами обнуляются только очки сезона и задания below. 💎 Баланс, улучшения, кристалл, осколки, титулы, цвета и рамки остаются с тобой навсегда.</div>';
+h+='<div class="keepNote"><b>Прогресс не сбрасывается.</b> Между сезонами обнуляются только очки сезона и задания. 💎 Баланс, улучшения, кристалл, осколки, титулы, цвета и рамки остаются с тобой навсегда.</div>';
 h+='<div class="secTitle"><svg class="ic" style="width:15px;height:15px;color:#ffb020"><use href="#i-trophy"/></svg>Задания сезона<span class="n">'+readyQuests()+' готово</span></div>';
 for(var i=0;i<QUESTS.length;i++){var q=QUESTS[i],cur=Math.min(q.get(),q.goal),done=!!S.quests[q.id],ready=!done&&cur>=q.goal;
 h+='<div class="qcard'+(done?' done':ready?' ready':'')+'"><div class="qic"><svg class="ic"><use href="#'+(done?'i-check':q.ic)+'"/></svg></div><div class="qi"><b>'+q.n+'</b><div class="qd">'+q.d+' • +'+q.sp+' SP</div><div class="track"><div class="fill" style="transform:scaleX('+clamp(cur/q.goal,0,1)+')"></div></div></div><button class="qbtn'+(done?' got':'')+'" data-q="'+q.id+'"'+((done||!ready)?' disabled':'')+'>'+(done?'Получено':ready?'Забрать':fmt(cur)+'/'+fmt(q.goal))+'</button></div>'}
@@ -614,7 +615,7 @@ var modalOpen=false;
 function openModal(cfg){var m=$('modal'),card=$('modalCard'),html='<div class="mhead"><div class="mic '+(cfg.tone||'')+'"><svg class="ic"><use href="#'+cfg.icon+'"/></svg></div><h3>'+cfg.title+'</h3><button class="mx" type="button"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="mbody">'+cfg.body+'</div>';if(cfg.buttons)html+='<div class="mbtns">'+cfg.buttons.map(function(b,i){return '<button class="mbtn '+b.cls+'" type="button" data-mb="'+i+'">'+b.label+'</button>'}).join('')+'</div>';card.innerHTML=html;card.querySelector('.mx').addEventListener('click',closeModal);if(cfg.buttons)card.querySelectorAll('[data-mb]').forEach(function(btn){btn.addEventListener('click',function(){var b=cfg.buttons[+btn.dataset.mb];closeModal();if(b.cb)b.cb()})});m.classList.add('open');modalOpen=true;try{if(isTG&&tg.BackButton)tg.BackButton.show()}catch(e){}}
 function closeModal(){$('modal').classList.remove('open');modalOpen=false;try{if(isTG&&tg.BackButton&&!rwOpen)tg.BackButton.hide()}catch(e){}}
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))closeModal()});
-addEventListener('keydown',function(e){if(e.key==='Escape'){if(modalOpen)closeModal();else if(rwOpen)closeRewards()}});
+window.addEventListener('keydown',function(e){if(e.key==='Escape'){if(modalOpen)closeModal();else if(rwOpen)closeRewards()}});
 $('btnSound').addEventListener('click',function(){toggleSound(!S.sound)});
 $('btnSettings').addEventListener('click',function(){openModal({icon:'i-gear',title:'Настройки',body:'<div class="srow"><div class="sl"><b>Звук</b><span>эффекты и эмбиент</span></div><label class="switch"><input type="checkbox" id="swSound"'+(S.sound?' checked':'')+'><span class="tr"></span><span class="th"></span></label></div><div class="srow"><div class="sl"><b>Вибрация</b><span>отклик'+(isTG?' Telegram':'')+'</span></div><label class="switch"><input type="checkbox" id="swHap"'+(S.haptic?' checked':'')+'><span class="tr"></span><span class="th"></span></label></div><div class="srow"><div class="sl"><b>Качество</b><span>частицы</span></div><div class="selwrap"><select id="selQ"><option value="low">Низкое</option><option value="med">Среднее</option><option value="high">Высокое</option></select></div></div><div class="helpbox">⛏ Тапай, ломай кристаллы, держи темп для РЕЗОНАНСА ×3. Копи <b>SP</b> сезона, закрывай задания, открывай титулы, цвета и рамки. <b>Прогресс не сбрасывается</b> — между сезонами обнуляются только очки сезона.</div><div class="ver">ТАП-КРИСТАЛЛ v5 • СЕЗОНЫ • POSTGRES</div>',mount:function(card){card.querySelector('#swSound').addEventListener('change',function(e){toggleSound(e.target.checked)});card.querySelector('#swHap').addEventListener('change',function(e){S.haptic=e.target.checked;markDirty();hap('medium')});var sel=card.querySelector('#selQ');sel.value=S.q;sel.addEventListener('change',function(e){S.q=e.target.value;markDirty();parts.length=0;sizeAll()})}})});
 var uiAcc=0,lastBal='';
@@ -628,12 +629,13 @@ lbId(src,function(id){lbMyId=id;lbFetch();lbPublish(true);loadLegends();loadProm
 function init(){if(started)return;started=true;var had=loadLocal();if(!had){S=fresh();S.gems=150;S.lifetime=150;setTimeout(function(){toast('ok','🎁 Стартовый капитал +150 💎')},1200)}
 var boot=S.lastSeen;tgBoot();setAppH();seasonCheck();genCracks();applyTier();buildUpgrades();buildProfile();updateSoundUI();checkUnlocks(true);dispGems=S.gems;
 if(S.taps>=5)$('hint').classList.add('hide');netVisible=DESK();mineVisible=true;renderLeague();slowTick();updateRwDot();requestAnimationFrame(loop);lbStart();
+setTimeout(sizeAll,200);setTimeout(sizeAll,600);
 if(isTG&&cloudOK){try{tg.CloudStorage.getItem(SAVE,function(err,val){var d=null;if(!err&&val){try{d=JSON.parse(val)}catch(e){}}
 if(!d){try{tg.CloudStorage.getItem('tapcrystal_v4',function(e2,v2){if(!e2&&v2){try{var d2=JSON.parse(v2);if(d2&&(!had||(d2.ts||0)>S.ts)){applyState(d2);seasonCheck();saveAll();lbPublish(true);toast('info','Прогресс перенесён из облака ☁')}}catch(e){}})}catch(e){}}
 else if(!had||(d.ts||0)>S.ts+2000){applyState(d);S.lastSeen=Math.min(boot,d.lastSeen||boot);seasonCheck();genCracks();dispGems=S.gems;if(S.taps>=5)$('hint').classList.add('hide');lbPublish(true);toast('info','Прогресс загружен из облака ☁')}
 tryOffline()})}catch(e){tryOffline()}setTimeout(tryOffline,3200)}else setTimeout(tryOffline,700);
-addEventListener('beforeunload',function(){if(dirty)saveAll();lbPublish(true)});
-addEventListener('pagehide',function(){if(dirty)saveAll();lbPublish(true)});
+window.addEventListener('beforeunload',function(){if(dirty)saveAll();lbPublish(true)});
+window.addEventListener('pagehide',function(){if(dirty)saveAll();lbPublish(true)});
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(dirty)saveAll();lbPublish(true);if(AC)AC.suspend().catch(function(){})}else{resumeAudio();lbFetch();if(seasonCheck())renderLeague()}})}
 init();
 })();
