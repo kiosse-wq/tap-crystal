@@ -1,10 +1,13 @@
-<!DOCTYPE html><html lang="ru"><head>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#07050f"><meta name="tc-build" content="20261210135454">
-<title>Тап-кристалл • Сезоны</title>
+<meta name="theme-color" content="#07050f">
+<meta name="tc-build" content="20261210140923">
+<title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07050f;--surf:rgba(22,16,46,.72);--surf2:rgba(30,22,60,.85);--line:rgba(167,139,250,.18);--line2:rgba(167,139,250,.34);--ink:#f2ecff;--mut:#a79ad0;--mut2:#7c6fa8;--vio2:#a78bfa;--cyan:#22d3ee;--mag:#ff3da6;--amb:#ffb020;--grn:#3ddc84;--red:#ff4d5e;--th:270;--shift:0deg;--appH:100dvh;--gm:linear-gradient(135deg,#8b5cf6,#d946ef 55%,#ff3da6);--gc:linear-gradient(135deg,#22d3ee,#4da3ff);--ga:linear-gradient(135deg,#ffb020,#ff3da6);--gg:linear-gradient(135deg,#3ddc84,#22d3ee)}
@@ -15,9 +18,9 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 input{font-family:inherit}
 svg.ic{width:20px;height:20px;flex:none;display:block}
 #cvBg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.aur{position:fixed;border-radius:50%;filter:blur(64px) hue-rotate(var(--shift));mix-blend-mode:screen;pointer-events:none;z-index:0;transition:filter 1.6s}
+.aur{position:fixed;border-radius:50%;filter:blur(64px) hue-rotate(var(--shift));mix-blend-mode:screen;pointer-events:none;z-index:0}
 .aur.a1{width:72vmax;height:72vmax;left:-22vmax;top:-28vmax;background:radial-gradient(closest-side,hsla(262,92%,58%,.34),transparent 72%);animation:d1 26s ease-in-out infinite alternate}
-.aur.a2{width:60vmax;height:60vmax;right:-24vmax;bottom:-26vmax;background:radial-gradient(closest-side,hsla(190,95%,55%,.2),hsla(320,95%,55%,.12) 55%,transparent 72%);animation:d2 32s ease-in-out infinite alternate}
+.aur.a2{width:60vmax;height:60vmax;right:-24vmax;bottom:-26vmax;background:radial-gradient(closest-side,hsla(190,95%,55%,.2),transparent 72%);animation:d2 32s ease-in-out infinite alternate}
 @keyframes d1{to{transform:translate(9vmax,7vmax) scale(1.14)}}@keyframes d2{to{transform:translate(-8vmax,-9vmax) scale(1.1)}}
 .vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(4,2,10,.55))}
 .grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -37,7 +40,7 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 .ibtn.hot{border-color:rgba(255,176,32,.55);color:var(--amb);box-shadow:0 0 14px rgba(255,176,32,.28)}
 .ibtn .nd{position:absolute;top:-3px;right:-3px;min-width:15px;height:15px;padding:0 4px;border-radius:99px;background:var(--mag);color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center}
 #cols{flex:1;min-height:0;position:relative;display:flex}
-.panel{position:absolute;inset:0;display:none;flex-direction:column;padding:12px 14px 10px;min-height:0}
+.panel{position:absolute;inset:0;display:none;flex-direction:column;padding:12px 14px 10px;min-height:0;overflow:hidden}
 .panel.active{display:flex;animation:pin .3s ease both}
 @keyframes pin{from{opacity:0;transform:translateY(10px)}}
 .phead{flex:none;display:flex;align-items:center;gap:8px;margin-bottom:10px}
@@ -45,11 +48,7 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 .chip{font-size:10px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:rgba(139,92,246,.14);border:1px solid var(--line2);color:var(--vio2)}
 .chip.live{background:rgba(61,220,132,.14);border-color:rgba(61,220,132,.45);color:#9ff0c4}
 .chip.off{background:rgba(255,77,94,.12);border-color:rgba(255,77,94,.4);color:#ff9aa4}
-.chip.season{background:rgba(255,176,32,.14);border-color:rgba(255,176,32,.45);color:#ffd58a}
 .mini{width:26px;height:26px;flex:none;border-radius:8px;background:rgba(139,92,246,.14);border:1px solid var(--line2);color:var(--vio2);font-weight:800;font-size:12px;display:grid;place-items:center}
-.seg{display:flex;gap:5px;background:rgba(8,5,18,.6);border:1px solid var(--line);border-radius:12px;padding:4px}
-.seg button{flex:1;padding:7px 6px;border-radius:9px;font-size:11.5px;font-weight:800;color:var(--mut2);transition:.2s}
-.seg button.active{background:var(--gm);color:#fff;box-shadow:0 2px 12px rgba(217,70,239,.4)}
 .balance{flex:none;text-align:center;padding:2px 0 8px}
 .balance .lbl{font-size:10px;font-weight:800;letter-spacing:.26em;color:var(--mut2)}
 .balnum{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Unbounded';font-weight:900;font-size:clamp(28px,8.5vw,40px);line-height:1.15;background:linear-gradient(180deg,#fff,#c4b5fd 70%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(139,92,246,.35))}
@@ -59,8 +58,8 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 .schip{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surf)}
 .schip svg{width:13px;height:13px}.schip.t{color:#d8c9ff}.schip.s{color:#9be9f7}.schip.p{color:#ffd58a}.schip.tur{color:#ffb020;background:rgba(255,176,32,.12)}.schip.sp{color:#9ff0c4;border-color:rgba(61,220,132,.35)}
 .hide{display:none!important}
-#stage{position:relative;flex:1;min-height:200px;border-radius:22px;overflow:hidden;background:radial-gradient(90% 80% at 50% 45%,hsla(var(--th),70%,30%,.16),rgba(10,7,22,.4) 75%);border:1px solid var(--line);transition:background 1.2s}
-#cvGame{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+#stage{position:relative;flex:1;min-height:220px;border-radius:22px;overflow:hidden;background:radial-gradient(90% 80% at 50% 45%,hsla(var(--th),70%,30%,.16),rgba(10,7,22,.4) 75%);border:1px solid var(--line);transition:background 1.2s}
+#cvGame{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;display:block}
 #floats{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .float{position:absolute;transform:translate(-50%,-50%);font-family:'Unbounded';font-weight:700;font-size:17px;color:#e9defc;text-shadow:0 0 12px rgba(167,139,250,.9),0 2px 4px #000;animation:fup .95s ease-out forwards;white-space:nowrap}
 .float.crit{font-size:23px;color:#ffd58a}.float.big{font-size:25px;color:#fff}.float.sp{font-size:16px;color:#9ff0c4;text-shadow:0 0 12px rgba(61,220,132,.9),0 2px 4px #000}
@@ -105,7 +104,6 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 .scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 5px 16px 2px;scrollbar-width:thin;scrollbar-color:#8b5cf6 rgba(139,92,246,.1)}
 .scroll::-webkit-scrollbar{width:8px}.scroll::-webkit-scrollbar-track{background:rgba(139,92,246,.08);border-radius:99px}
 .scroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#ff3da6);border-radius:99px;border:2px solid rgba(10,7,22,.5);background-clip:padding-box}
-.scroll::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#a78bfa,#ff6bbd);background-clip:padding-box}
 .prest{border-radius:18px;padding:13px 14px;margin-bottom:12px;background:linear-gradient(135deg,rgba(255,176,32,.1),rgba(139,92,246,.12));border:1px solid rgba(255,176,32,.4)}
 .prest .ph{display:flex;align-items:center;gap:9px}.prest .ph svg{color:var(--amb);width:22px;height:22px}.prest .ph b{font-family:'Unbounded';font-size:13px}
 .prest p{font-size:11.5px;color:var(--mut);margin:6px 0 9px}.prest p b{color:#ffd58a}
@@ -213,7 +211,6 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 .opt .on{font-size:10.5px;font-weight:800;margin-top:6px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .opt .ol{font-size:8.5px;color:var(--mut2);font-weight:700;margin-top:2px;display:block;line-height:1.3}
 .opt .sw{width:30px;height:30px;margin:0 auto;border-radius:50%;box-shadow:0 0 12px currentColor}
-.opt .ava{margin:0 auto}
 .opt .tick{position:absolute;top:5px;right:6px;font-size:10px;color:var(--cyan)}
 .ttl{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;background:var(--surf);border:1px solid var(--line);margin-bottom:7px;text-align:left;width:100%}
 .ttl.sel{border-color:var(--cyan);background:rgba(34,211,238,.08)}
@@ -224,8 +221,7 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 .pcard.sponsor{border-color:rgba(34,211,238,.4);background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(139,92,246,.1))}
 .pcard .ph2{display:flex;align-items:center;gap:10px}
 .pbrand{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;font-family:'Unbounded';font-size:13px;font-weight:900;color:#fff}
-.pcard .pb{flex:1;min-width:0}.pcard .pb b{display:block;font-size:13px}
-.pcard .pb span{font-size:10.5px;color:var(--mut);font-weight:700}
+.pcard .pb{flex:1;min-width:0}.pcard .pb b{display:block;font-size:13px}.pcard .pb span{font-size:10.5px;color:var(--mut);font-weight:700}
 .pcard .pact{display:flex;gap:7px;margin-top:10px}
 .pbtn2{flex:1;padding:9px;border-radius:11px;font-size:11.5px;font-weight:800;background:var(--gm);color:#fff}
 .pbtn2.ghost{background:rgba(139,92,246,.12);border:1px solid var(--line2);color:var(--vio2)}
@@ -252,18 +248,15 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 .toast.out{animation:tout .3s forwards}@keyframes tin{from{opacity:0;transform:translateY(-14px)}}@keyframes tout{to{opacity:0;transform:translateY(-10px)}}
 #modal{position:fixed;inset:0;z-index:98;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,3,12,.8);backdrop-filter:blur(7px)}
 #modal.open{display:flex}
-.mcard{width:min(94vw,392px);max-height:calc(var(--appH) - 60px);overflow-y:auto;border-radius:22px;background:linear-gradient(180deg,#1c1438,#120c26);border:1px solid var(--line2);padding:20px;box-shadow:0 24px 80px #000b;animation:mp .32s cubic-bezier(.34,1.45,.64,1);scrollbar-width:thin;scrollbar-color:#8b5cf6 rgba(139,92,246,.1)}
-.mcard::-webkit-scrollbar{width:8px}.mcard::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#ff3da6);border-radius:99px}
+.mcard{width:min(94vw,392px);max-height:calc(var(--appH) - 60px);overflow-y:auto;border-radius:22px;background:linear-gradient(180deg,#1c1438,#120c26);border:1px solid var(--line2);padding:20px;box-shadow:0 24px 80px #000b;animation:mp .32s cubic-bezier(.34,1.45,.64,1)}
 @keyframes mp{from{opacity:0;transform:scale(.88) translateY(14px)}}
 .mhead{display:flex;align-items:center;gap:11px;margin-bottom:12px}
 .mhead .mic{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--gm);color:#fff}
-.mhead .mic.warn{background:var(--ga);color:#241300}.mhead .mic.info{background:var(--gc);color:#03212b}.mhead .mic.good{background:var(--gg);color:#04231a}
+.mhead .mic.warn{background:var(--ga);color:#241300}.mhead .mic.info{background:var(--gc);color:#03212b}
 .mhead h3{font-family:'Unbounded';font-size:16px;font-weight:700;flex:1}
 .mx{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;color:var(--mut);background:rgba(139,92,246,.1)}
 .mbody{font-size:13.5px;color:var(--mut)}.mbody p{margin-bottom:10px}
-.mbody .big{font-family:'Unbounded';font-size:26px;font-weight:900;text-align:center;color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;margin:12px 0}.mbody .big svg{width:24px;height:24px;color:#c4b5fd}
-.mbody .sub{font-size:11px;text-align:center;color:var(--mut2)}
-.mbody ul{margin:0 0 10px 17px}.mbody li{margin-bottom:5px}
+.mbody .big{font-family:'Unbounded';font-size:26px;font-weight:900;text-align:center;color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;margin:12px 0}.mbody .big svg{width:24px;height:24px;color:#c4b5fd}.mbody .sub{font-size:11px;text-align:center;color:var(--mut2)}
 .mbtns{display:flex;gap:9px;margin-top:16px}.mbtn{flex:1;padding:12px;border-radius:13px;font-weight:800;font-size:13.5px}
 .mbtn.pri{background:var(--gm);color:#fff}.mbtn.ghost{background:rgba(139,92,246,.12);border:1px solid var(--line2);color:var(--vio2)}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid rgba(167,139,250,.1)}
@@ -282,7 +275,8 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 #view-net{order:1}#view-mine{order:2}#view-up{order:3}#tabbar{display:none}#stage{min-height:300px}.balnum{font-size:42px}#toasts{top:76px}
 #rw{align-items:center}.rwCard{height:min(88vh,860px);border-radius:24px;border-bottom:1px solid var(--line2)}
 }
-</style></head>
+</style>
+</head>
 <body>
 <svg style="display:none">
 <symbol id="i-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 6-7 12L5 9z"/><path d="M5 9h14M12 3l-3 6 3 12 3-12z"/></symbol>
@@ -332,7 +326,7 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 <section id="view-up" class="panel"><div class="phead"><h2>Улучшения</h2><span class="chip">ШАХТА</span></div><div class="scroll"><div class="prest"><div class="ph"><svg class="ic"><use href="#i-crown"/></svg><b>Переплавка</b></div><p id="prestDesc">Дойди до <b>Ур. 6</b>: каждый осколок даёт <b>+20%</b> ко всей добыче навсегда.</p><button class="pbtn" id="prestBtn" type="button" disabled>Достигни Ур. 6</button></div><div id="upList"></div></div></section>
 <section id="view-net" class="panel"><div class="phead"><h2>Лига</h2><span class="chip" id="lbMode">СВЯЗЬ…</span><span class="dot" style="margin-left:auto"></span><button class="mini" id="lbInfo" type="button">?</button></div>
 <div class="profile"><div class="ava" id="meAva"><span class="inner">Т</span></div><div class="pi"><b id="meName">Шахтёр</b><span id="meTitle">Новичок шахты</span></div><div class="pstats"><div class="pstat"><b id="stTaps">0</b><span>ТАПОВ</span></div><div class="pstat"><b id="stBreaks">0</b><span>РАЗЛОМ</span></div><div class="pstat"><b id="stPrest">0</b><span>ОСКОЛК</span></div></div></div>
-<div class="seg" id="lbSeg" style="flex:none;margin-bottom:10px"><button data-lb="season" class="active">Сезон</button><button data-lb="all">Всё время</button></div>
+<div class="seg" id="lbSeg" style="flex:none;display:flex;gap:5px;background:rgba(8,5,18,.6);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px"><button data-lb="season" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11.5px;font-weight:800;color:#e9defc;background:var(--gm)">Сезон</button><button data-lb="all" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11.5px;font-weight:800;color:var(--mut2)">Всё время</button></div>
 <div id="podium"></div><div class="scroll"><div id="leagueList"></div></div>
 <div class="netfoot"><div id="mePin"><span class="mr" id="meRank">#1</span><span id="mePinLbl">Твоя позиция</span><span class="ms"><svg class="ic gemc"><use href="#i-gem"/></svg><span id="meScore">0</span></span></div><div id="syncLine"><svg class="ic"><use href="#i-cloud"/></svg><span id="syncTxt">Подключение…</span></div></div>
 </section>
@@ -341,7 +335,7 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 </div>
 <div id="rw"><div class="rwCard">
 <div class="rwHead"><div class="mic"><svg class="ic"><use href="#i-gift"/></svg></div><h3>Награды сезона</h3><button class="mx" id="rwClose" type="button"><svg class="ic"><use href="#i-x"/></svg></button></div>
-<div class="seg" id="rwSeg"><button data-rw="season" class="active">Сезон</button><button data-rw="style">Стиль</button><button data-rw="partner">Партнёры</button><button data-rw="hof">Зал славы</button></div>
+<div class="seg" id="rwSeg" style="display:flex;gap:5px;background:rgba(8,5,18,.6);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:11px"><button data-rw="season" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:#e9defc;background:var(--gm)">Сезон</button><button data-rw="style" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:var(--mut2)">Стиль</button><button data-rw="partner" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:var(--mut2)">Партнёры</button><button data-rw="hof" style="flex:1;padding:7px 6px;border-radius:9px;font-size:11px;font-weight:800;color:var(--mut2)">Зал славы</button></div>
 <div class="scroll" id="rwBody"></div>
 </div></div>
 <div id="toasts"></div><div id="modal"><div class="mcard" id="modalCard"></div></div><div class="grain"></div>
@@ -546,7 +540,7 @@ if(lbMode==='season'){if(mr<(S.bestSeasonRank||99)){S.bestSeasonRank=mr;markDirt
 else if(mr<S.bestRank){S.bestRank=mr;markDirty()}
 lbPrevRank=mr;$('meTitle').textContent=titleName(S.title);updateNetUI()}
 function buildProfile(){$('meName').textContent=playerName();$('meName').style.color=hsl(colorH(S.color),85,74);var ho=$('meAva'),h=hash(playerName())%360;ho.className='ava '+frameCls(S.frame);ho.style.background='linear-gradient(135deg,'+hsl(h,80,55)+','+hsl(h+40,80,42)+')';ho.innerHTML='<span class="inner">'+esc(ini(playerName()))+'</span>';var ph=playerPhoto();if(ph){var img=new Image();img.src=ph;img.onload=function(){ho.innerHTML='';var s=document.createElement('span');s.className='inner';s.appendChild(img);ho.appendChild(s)}}$('meTitle').textContent=titleName(S.title)}
-$('lbSeg').addEventListener('click',function(e){var b=e.target.closest('[data-lb]');if(!b)return;lbMode=b.dataset.lb;[].forEach.call($('lbSeg').children,function(x){x.classList.toggle('active',x===b)});lbPrevScores={};renderLeague();hap('light')});
+$('lbSeg').addEventListener('click',function(e){var b=e.target.closest('[data-lb]');if(!b)return;lbMode=b.dataset.lb;[].forEach.call($('lbSeg').children,function(x){x.style.background=x===b?'var(--gm)':'transparent';x.style.color=x===b?'#e9defc':'var(--mut2)'});lbPrevScores={};renderLeague();hap('light')});
 $('lbInfo').addEventListener('click',function(){openModal({icon:'i-cloud',tone:'info',title:'Лига и сезоны',body:'<p>Сезон длится <b>14 дней</b>. В зачёт сезона идут очки <b>SP</b>: разломы, резонансы, задания и промокоды.</p><p>Между сезонами обнуляются <b>только очки сезона и задания</b>. Кристаллы, улучшения, осколки, титулы и оформление <b>не сбрасываются никогда</b>.</p><p>В базе только псевдо-id, короткое имя, очки и время. Фото, фамилия, @username и id Telegram не передаются.</p>',buttons:[{label:'Понятно',cls:'pri'}]})});
 var rwOpen=false,rwSec='season',prevTab=0;
 function openRewards(){rwOpen=true;$('rw').classList.add('open');renderRewards();updateRwDot();try{if(isTG&&tg.BackButton)tg.BackButton.show()}catch(e){}}
@@ -554,7 +548,7 @@ function closeRewards(){rwOpen=false;$('rw').classList.remove('open');$('tab-rw'
 $('btnRewards').addEventListener('click',openRewards);
 $('rwClose').addEventListener('click',closeRewards);
 $('rw').addEventListener('click',function(e){if(e.target===$('rw'))closeRewards()});
-$('rwSeg').addEventListener('click',function(e){var b=e.target.closest('[data-rw]');if(!b)return;rwSec=b.dataset.rw;[].forEach.call($('rwSeg').children,function(x){x.classList.toggle('active',x===b)});renderRewards();hap('light')});
+$('rwSeg').addEventListener('click',function(e){var b=e.target.closest('[data-rw]');if(!b)return;rwSec=b.dataset.rw;[].forEach.call($('rwSeg').children,function(x){x.style.background=x===b?'var(--gm)':'transparent';x.style.color=x===b?'#e9defc':'var(--mut2)'});renderRewards();hap('light')});
 function renderRewards(){var b=$('rwBody');if(rwSec==='season')b.innerHTML=viewSeason();else if(rwSec==='style')b.innerHTML=viewStyle();else if(rwSec==='partner')b.innerHTML=viewPartner();else b.innerHTML=viewHof()}
 function viewSeason(){var left=Math.max(0,seasonEnd()-Date.now()),prog=1-left/SEASON_LEN;
 var h='<div class="seasonHero"><div class="sr"><span class="sn">СЕЗОН '+(curSeason()+1)+'</span><span class="sd">до конца '+dhms(left)+'</span></div><div class="spv">'+fmt(S.sp)+'</div><div class="spl">ОЧКОВ СЕЗОНА</div><div class="track"><div class="fill" id="seasonFill" style="transform:scaleX('+clamp(prog,0,1)+')"></div></div></div>';
@@ -644,4 +638,5 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){if(d
 init();
 })();
 </script>
-</body></html>
+</body>
+</html>
