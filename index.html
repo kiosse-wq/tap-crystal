@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="tc-build" content="20261221203329">
+<meta name="tc-build" content="20261221203626">
 <title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3122,5 +3122,111 @@ boot();
 })();
 </script>
 <!--/TC-STYLE2-->
+<!--TC-CLEAN-->
+<script>
+(function(){
+'use strict';
+function S(f){return function(){try{return f.apply(this,arguments);}catch(e){}};}
+var DBU='https://qejyriberripxbfimkay.supabase.co';
+var DBK='sb_publishable_MfxxeRAQAFCHhbvXm5yLCw__SNrO2R9';
+var GHOST_NICK='Шахтёр',GHOST_DAYS=3,DEAD_DAYS=365;
+var ages={};
+function loadAges(){
+  fetch(DBU+'/rest/v1/players?select=nick,seen,score&limit=300',{headers:{'apikey':DBK}})
+  .then(function(r){if(!r.ok)throw 0;return r.json();})
+  .then(function(rows){
+    ages={};
+    var now=Date.now();
+    for(var i=0;i<rows.length;i++){
+      var ls=Date.parse(rows[i].seen)||0;
+      ages[String(rows[i].nick||'')+'|'+Math.floor(Number(rows[i].score)||0)]=(now-ls)/86400000;
+    }
+    clean();
+  }).catch(function(){});
+}
+function ageOf(name,score){
+  var k=name+'|'+Math.floor(score/1);
+  if(ages[k]!==undefined)return ages[k];
+  return -1;
+}
+function isGhost(name,score,me){
+  if(me)return false;
+  var a=ageOf(name,score);
+  if(a<0)return false;
+  if(a>DEAD_DAYS)return true;
+  if(name===GHOST_NICK&&a>GHOST_DAYS)return true;
+  return false;
+}
+function rowScore(r){
+  var s=r.querySelector('.ls');
+  if(!s)return 0;
+  var txt=s.textContent;
+  var num=parseFloat(txt.replace(/[^\d.,]/g,'').replace(',','.'))||0;
+  if(/Кв/.test(txt))return num*1e15;
+  if(/Т/.test(txt))return num*1e12;
+  if(/Б/.test(txt))return num*1e9;
+  if(/М/.test(txt))return num*1e6;
+  if(/К/.test(txt))return num*1e3;
+  return num;
+}
+var clean=S(function(){
+  var list=document.getElementById('leagueList');
+  var pod=document.getElementById('podium');
+  if(!list)return;
+  var pods=pod?Array.prototype.slice.call(pod.querySelectorAll('.pod')):[];
+  var rows=Array.prototype.slice.call(list.querySelectorAll('.lrow'));
+  var rank=1,meRank=null,i;
+  for(i=0;i<pods.length;i++){
+    var bn=pods[i].querySelector('b');
+    var name=bn?bn.textContent.replace('Ты','').trim():'';
+    var me=pods[i].classList.contains('me');
+    var ps=pods[i].querySelector('.ps');
+    var pv=ps?parseFloat((ps.textContent.replace(/[^\d.]/g,''))||'0'):0;
+    var ghost=isGhost(name,pv,me);
+    var disp=ghost?'none':'';
+    if(pods[i].style.display!==disp)pods[i].style.display=disp;
+    if(ghost)continue;
+    var rk=pods[i].querySelector('.rk');
+    if(rk&&rk.textContent!==String(rank))rk.textContent=String(rank);
+    if(me)meRank=rank;
+    rank++;
+  }
+  for(i=0;i<rows.length;i++){
+    var nm=rows[i].querySelector('.nm');
+    var rname=nm?nm.textContent.replace('Ты ⛏','').trim():'';
+    var rme=rows[i].classList.contains('me');
+    var ghost2=isGhost(rname,rowScore(rows[i]),rme);
+    var d2=ghost2?'none':'';
+    if(rows[i].style.display!==d2)rows[i].style.display=d2;
+    if(ghost2)continue;
+    var lr=rows[i].querySelector('.lr');
+    if(lr&&lr.textContent!==String(rank))lr.textContent=String(rank);
+    if(rme)meRank=rank;
+    rank++;
+  }
+  if(meRank!==null){
+    var mr=document.getElementById('meRank');
+    if(mr&&mr.textContent!=='#'+meRank)mr.textContent='#'+meRank;
+    var bd=document.getElementById('badgeNet');
+    if(bd&&bd.textContent!=='#'+meRank)bd.textContent='#'+meRank;
+  }
+});
+function boot(){
+  if(!document.body){setTimeout(boot,300);return;}
+  loadAges();
+  setInterval(loadAges,60000);
+  if(window.MutationObserver){
+    var host=document.getElementById('view-net')||document.getElementById('cols');
+    if(host){
+      var mo=new MutationObserver(function(){setTimeout(clean,60);});
+      mo.observe(host,{childList:true,subtree:true});
+    }
+  }
+  setInterval(clean,4000);
+}
+boot();
+})();
+</script>
+<!--/TC-CLEAN-->
 </body>
 </html>
