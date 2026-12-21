@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="tc-build" content="20261221204814">
+<meta name="tc-build" content="20261221205259">
 <title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3485,44 +3485,37 @@ function valOf(el){
   return num*mult;
 }
 function podVal(p){return valOf(p.querySelector('.ps'))||valOf(p);}
-function rowVal(r){return valOf(r.querySelector('.ls'))||valOf(r);}
+function podName(p){var b=p.querySelector('b');return b?b.textContent:'';}
 var fix=S(function(){
   var pod=document.getElementById('podium');
   var list=document.getElementById('leagueList');
   if(!pod&&!list)return;
   var meRank=0;
   var pods=pod?Array.prototype.slice.call(pod.children):[];
-  var visiblePods=pods.filter(function(p){return p.style.display!=='none';});
-  if(visiblePods.length===3){
-    var sig=visiblePods.map(function(p){
-      var b=p.querySelector('b');
-      return (b?b.textContent:'')+'@'+podVal(p);
-    }).join('|');
-    if(pod.getAttribute('data-tcp-sig')!==sig){
-      var sorted=visiblePods.slice().sort(function(a,b){return podVal(b)-podVal(a);});
-      var cls=['p1','p2','p3'];
-      for(var i=0;i<3;i++){
-        var el=sorted[i];
+  var vis=pods.filter(function(p){return p.style.display!=='none';});
+  var start=1;
+  if(vis.length===3){
+    start=4;
+    var sorted=vis.slice().sort(function(a,b){return podVal(b)-podVal(a);});
+    var want=[sorted[1],sorted[0],sorted[2]];
+    var needOrder=false;
+    for(var q=0;q<3;q++){if(pod.children[q]!==want[q]){needOrder=true;break;}}
+    if(needOrder){
+      pod.appendChild(want[0]);
+      pod.appendChild(want[1]);
+      pod.appendChild(want[2]);
+    }
+    var cls=['p1','p2','p3'];
+    for(var i=0;i<3;i++){
+      var el=sorted[i];
+      if(!el.classList.contains(cls[i])){
         el.classList.remove('p1','p2','p3');
         el.classList.add(cls[i]);
-        var rk=el.querySelector('.rk');
-        if(rk&&rk.textContent!==String(i+1))rk.textContent=String(i+1);
-        if(el.classList.contains('me'))meRank=i+1;
       }
-      pod.appendChild(sorted[1]);
-      pod.appendChild(sorted[0]);
-      pod.appendChild(sorted[2]);
-      pod.setAttribute('data-tcp-sig',sig);
-    } else {
-      for(var j=0;j<3;j++){
-        var c=pod.querySelector('.pod.'+cls[j]);
-        if(c&&c.classList.contains('me'))meRank=j+1;
-      }
+      var rk=el.querySelector('.rk');
+      if(rk&&rk.textContent!==String(i+1))rk.textContent=String(i+1);
+      if(el.classList.contains('me'))meRank=i+1;
     }
-    var start=4;
-  } else {
-    var start2=1;
-    var start=start2;
   }
   if(list){
     var rows=Array.prototype.slice.call(list.querySelectorAll('.lrow'));
@@ -3548,12 +3541,12 @@ function boot(){
   if(window.MutationObserver){
     var host=document.getElementById('view-net')||document.getElementById('cols');
     if(host){
-      var mo=new MutationObserver(function(){setTimeout(fix,50);});
+      var mo=new MutationObserver(function(){setTimeout(fix,40);});
       mo.observe(host,{childList:true,subtree:true});
     }
   }
-  setInterval(fix,2500);
-  document.addEventListener('click',function(){setTimeout(fix,120);},true);
+  setInterval(fix,1500);
+  document.addEventListener('click',function(){setTimeout(fix,100);},true);
 }
 boot();
 })();
