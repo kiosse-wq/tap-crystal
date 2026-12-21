@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="tc-build" content="20261221184406">
+<meta name="tc-build" content="20261221190042">
 <title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2785,7 +2785,7 @@ if(k==='av')inner=svg(s.i,34);
 else if(k==='fr')inner='<div style="width:34px;height:34px;margin:0 auto;border-radius:50%;background:#1a1330;border:2px solid '+(s.c||'rgba(255,255,255,.25)')+'"></div>';
 else if(k==='co')inner='<span class="sw" style="background:'+hs(s.h,85,60)+';color:'+hs(s.h,85,60)+'"></span>';
 else inner='<div style="width:34px;height:34px;margin:0 auto;border-radius:10px;'+bbg(s.i)+'border:1px solid rgba(167,139,250,.3)"></div>';
-return '<button class="tcfO'+(se?' sel':'')+(ow?'':' lk')+'" data-buy="'+k+':'+s.i+'">'+(se?'<span class="tk">✔</span>':'')+inner+'<span class="nm">'+esc(s.n)+'</span>'+(ow?'':'<span class="pr">'+s.p+' 🔶</span>')+'</button>';}
+return '<button class="tcfO'+(se?' sel':'')+(ow?'':' lk')+'" data-fbuy="'+k+':'+s.i+'">'+(se?'<span class="tk">✔</span>':'')+inner+'<span class="nm">'+esc(s.n)+'</span>'+(ow?'':'<span class="pr">'+s.p+' 🔶</span>')+'</button>';}
 var renderSt=S(function(){var b=E('tcfStBody');if(!b)return;var h='',i;
 if(stTab==='av'){h+='<div class="tcfT">Аватарки<span class="c">'+F.own.av.length+'/'+AV.length+'</span></div><div class="tcfG">';for(i=0;i<AV.length;i++)h+=opt('av',AV[i]);h+='</div>';}
 else if(stTab==='fr'){h+='<div class="tcfT">Рамки<span class="c">'+F.own.fr.length+'/'+FR.length+'</span></div><div class="tcfG g3">';for(i=0;i<FR.length;i++)h+=opt('fr',FR[i]);h+='</div>';}
@@ -2849,7 +2849,7 @@ function build(){
   document.body.appendChild(ov);
 }
 document.addEventListener('click',S(function(e){
-  var t=e.target;if(!t||!t.closest)return;
+  var t=e.target;if(!t||!t.closest)return;if(!t.closest('#tcfOv')&&!t.closest('#tcfSt')&&!t.closest('#tcfBar'))return;
   var a=t.closest('[data-a]');
   if(a){var k=a.getAttribute('data-a');e.preventDefault();e.stopPropagation();
     if(k==='openfg'){fgOpen=true;E('tcfOv').classList.add('on');renderFg();}
@@ -2871,7 +2871,7 @@ document.addEventListener('click',S(function(e){
     else if(key==='rescos'){F.sel={av:'a0',fr:'f0',co:'c0',bn:'b0'};look();}
     else if(key==='wipe'){F.spent=0;F.auto=0;F.cl={};say('Журнал Кузницы стёрт');}
     sv(FK,F);renderFg();decorate();return;}
-  var bu=t.closest('[data-buy]');if(bu){e.preventDefault();e.stopPropagation();var p=bu.getAttribute('data-buy').split(':');buy(p[0],p[1]);return;}
+  var bu=t.closest('[data-fbuy]');if(bu){e.preventDefault();e.stopPropagation();var p=bu.getAttribute('data-buy').split(':');buy(p[0],p[1]);return;}
   var bo=t.closest('[data-boost]');if(bo){e.preventDefault();e.stopPropagation();boost(bo.getAttribute('data-boost'));return;}
   var s3=t.closest('[data-sea]');if(s3&&!s3.disabled){e.preventDefault();e.stopPropagation();clS(s3.getAttribute('data-sea'));return;}
   var ac=t.closest('[data-ach]');if(ac&&!ac.disabled){e.preventDefault();e.stopPropagation();clA(ac.getAttribute('data-ach'));return;}
