@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="tc-build" content="20261221085711">
+<meta name="tc-build" content="20261221090940">
 <title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2910,5 +2910,240 @@ boot();
 })();
 </script>
 <!--/TC-PARTNER-PATCH-->
+<!--TC-KIOSSE-BANNER-->
+<style>
+#tcaStrip{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,rgba(139,92,246,.16),rgba(255,61,166,.10) 60%,rgba(34,211,238,.10));border-top:1px solid rgba(167,139,250,.22);backdrop-filter:blur(12px);position:relative;overflow:hidden;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif}
+#tcaStrip.tcaInline{flex:none}
+#tcaStrip.tcaFixed{position:fixed;left:0;right:0;bottom:0;z-index:40;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#tcaStrip::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 34%,rgba(255,255,255,.06) 50%,transparent 66%);animation:tcaSheen 6s linear infinite;pointer-events:none}
+@keyframes tcaSheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.tcaEq{display:flex;align-items:flex-end;gap:2px;height:20px;flex:none;width:16px}
+.tcaEq i{display:block;width:3px;border-radius:2px;background:linear-gradient(180deg,#22d3ee,#ff3da6);animation:tcaBar 1.1s ease-in-out infinite}
+.tcaEq i:nth-child(1){height:7px;animation-delay:0s}
+.tcaEq i:nth-child(2){height:16px;animation-delay:.18s}
+.tcaEq i:nth-child(3){height:10px;animation-delay:.36s}
+.tcaEq i:nth-child(4){height:13px;animation-delay:.54s}
+@keyframes tcaBar{50%{transform:scaleY(.35)}}
+.tcaMid{flex:1;min-width:0;line-height:1.25}
+.tcaTop{display:flex;align-items:center;gap:6px}
+.tcaName{font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:12px;color:#f2ecff;text-transform:lowercase}
+.tcaTag{font-family:ui-monospace,Consolas,monospace;font-size:8.5px;letter-spacing:.08em;color:#7c6fa8;border:1px solid rgba(167,139,250,.3);border-radius:99px;padding:1px 6px;flex:none;white-space:nowrap}
+.tcaMeta{font-family:ui-monospace,Consolas,monospace;font-size:9.5px;color:#a79ad0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcaMeta b{color:#9be9f7;font-weight:700}
+.tcaTick{display:inline-block;transition:opacity .3s}
+.tcaTick.fade{opacity:0}
+.tcaGo{flex:none;display:flex;align-items:center;gap:5px;padding:7px 11px;border-radius:99px;background:linear-gradient(135deg,#8b5cf6,#ff3da6);color:#fff;font-family:'Manrope',system-ui,sans-serif;font-weight:800;font-size:11px;border:none;cursor:pointer;text-transform:lowercase;box-shadow:0 2px 12px rgba(217,70,239,.4)}
+.tcaGo:active{transform:scale(.95)}
+#tcaFeat{border-radius:18px;padding:14px;margin-bottom:12px;background:linear-gradient(150deg,rgba(139,92,246,.18),rgba(255,61,166,.10) 55%,rgba(34,211,238,.08));border:1px solid rgba(167,139,250,.34);position:relative;overflow:hidden;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#f2ecff}
+#tcaFeat::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 36%,rgba(255,255,255,.07) 50%,transparent 64%);animation:tcaSheen 7s linear infinite;pointer-events:none}
+.tcaFHead{display:flex;align-items:center;gap:11px;position:relative}
+.tcaAv{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#ff3da6);color:#fff;font-family:'Unbounded',system-ui,sans-serif;font-weight:900;font-size:19px;box-shadow:0 0 20px rgba(217,70,239,.45)}
+.tcaFTitle{flex:1;min-width:0}
+.tcaFTitle .n{font-family:'Unbounded',system-ui,sans-serif;font-weight:900;font-size:17px;color:#f2ecff;text-transform:lowercase}
+.tcaFTitle .m{font-family:ui-monospace,Consolas,monospace;font-size:10px;color:#a79ad0;margin-top:2px}
+.tcaFTitle .a{font-size:10.5px;color:#9ff0c4;font-weight:700;margin-top:3px}
+.tcaNum{font-family:ui-monospace,Consolas,monospace;font-size:10px;color:#7c6fa8;letter-spacing:.14em}
+.tcaDrop{margin-top:12px;padding:11px 12px;border-radius:14px;background:rgba(8,5,18,.55);border:1px solid rgba(167,139,250,.2);position:relative}
+.tcaDrop .lbl{font-family:ui-monospace,Consolas,monospace;font-size:9px;letter-spacing:.16em;color:#ffb020;text-transform:uppercase}
+.tcaDrop .trk{font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:15px;color:#fff;margin-top:3px;text-transform:lowercase}
+.tcaDrop .inf{font-family:ui-monospace,Consolas,monospace;font-size:10px;color:#9be9f7;margin-top:3px}
+.tcaChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tcaChip{font-family:ui-monospace,Consolas,monospace;font-size:9.5px;color:#c4b5fd;padding:4px 8px;border-radius:99px;background:rgba(139,92,246,.14);border:1px solid rgba(167,139,250,.24);text-transform:lowercase}
+.tcaList{margin-top:11px;display:flex;flex-direction:column;gap:5px}
+.tcaRow{display:flex;align-items:center;gap:8px;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#a79ad0}
+.tcaRow .i{color:#7c6fa8;width:18px;flex:none}
+.tcaRow .t{flex:1;min-width:0;color:#e9defc;text-transform:lowercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcaRow .p{color:#9be9f7;flex:none}
+.tcaBtns{display:flex;gap:8px;margin-top:12px}
+.tcaBtn{flex:1;padding:10px;border-radius:12px;font-family:'Manrope',system-ui,sans-serif;font-weight:800;font-size:12px;border:none;cursor:pointer;text-transform:lowercase}
+.tcaBtn.pri{background:linear-gradient(135deg,#8b5cf6,#d946ef 55%,#ff3da6);color:#fff;box-shadow:0 3px 16px rgba(217,70,239,.4)}
+.tcaBtn.gh{background:rgba(139,92,246,.12);border:1px solid rgba(167,139,250,.34);color:#a78bfa}
+.tcaBtn:active{transform:scale(.97)}
+.tcaFoot{font-family:ui-monospace,Consolas,monospace;font-size:9px;color:#7c6fa8;margin-top:9px;text-align:center;letter-spacing:.06em}
+@media(max-height:560px){#tcaStrip.tcaInline{display:none}}
+</style>
+<script>
+(function () {
+'use strict';
+try {
+
+var TG = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+var SITE = 'https://kiosse.surge.sh/';
+var TRACKS = [
+  { t: 'sell it', d: '1:16', p: '155' },
+  { t: 'uxor', d: '1:53', p: '1 300' },
+  { t: 'fff', d: '2:18', p: '1 650' },
+  { t: 'MARTUNI', d: '2:23', p: '249' },
+  { t: 'SILENT HILL', d: '2:12', p: '271' },
+  { t: 'PAri', d: '1:35', p: '367' },
+  { t: 'no L0ve', d: '1:43', p: '291' },
+  { t: 'the last dr@g', d: '1:53', p: '248' },
+  { t: 'code kio', d: '2:12', p: '229' },
+  { t: 'Reflection', d: '2:57', p: '230' }
+];
+
+function openExt(url) {
+  if (!url) { return; }
+  try {
+    if (TG && /^https?:\/\/t\.me\//i.test(url) && TG.openTelegramLink) { TG.openTelegramLink(url); return; }
+    if (TG && TG.openLink) { TG.openLink(url); return; }
+  } catch (e) { }
+  try { window.open(url, '_blank', 'noopener'); } catch (e) { }
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    if (c === '&') { return '&amp;'; }
+    if (c === '<') { return '&lt;'; }
+    if (c === '>') { return '&gt;'; }
+    if (c === '"') { return '&quot;'; }
+    return '&#39;';
+  });
+}
+
+/* ---- полоска: сама выбирает место ---- */
+function stripHTML() {
+  return '<div class="tcaEq"><i></i><i></i><i></i><i></i></div>' +
+    '<div class="tcaMid">' +
+      '<div class="tcaTop"><span class="tcaName">kiossé</span><span class="tcaTag">от автора</span></div>' +
+      '<div class="tcaMeta"><span class="tcaTick" id="tcaTick">sell it · 1:16 · <b>▶ 155</b></span></div>' +
+    '</div>' +
+    '<button class="tcaGo" type="button" data-tca-open="1">слушать ↗</button>';
+}
+function placeStrip() {
+  if (document.getElementById('tcaStrip')) { return; }
+  var el = document.createElement('div');
+  el.id = 'tcaStrip';
+  el.innerHTML = stripHTML();
+  var app = document.getElementById('app');
+  if (app) {
+    var bar = document.getElementById('tabbar');
+    if (!bar) { bar = app.querySelector('nav'); }
+    if (bar && bar.parentNode === app) { app.insertBefore(el, bar); }
+    else { app.appendChild(el); }
+    el.className = 'tcaInline';
+  } else {
+    document.body.appendChild(el);
+    el.className = 'tcaFixed';
+    document.body.style.paddingBottom = '56px';
+  }
+  startTick();
+}
+var tickIdx = 0;
+var tickTimer = null;
+function startTick() {
+  if (tickTimer) { return; }
+  tickTimer = setInterval(function () {
+    var t = document.getElementById('tcaTick');
+    if (!t) { return; }
+    t.classList.add('fade');
+    setTimeout(function () {
+      tickIdx = (tickIdx + 1) % TRACKS.length;
+      var k = TRACKS[tickIdx];
+      t.innerHTML = esc(k.t) + ' · ' + k.d + ' · <b>▶ ' + k.p + '</b>';
+      t.classList.remove('fade');
+    }, 320);
+  }, 3400);
+}
+
+/* ---- карточка: сама выбирает раздел ---- */
+function cardHTML() {
+  var rows = '';
+  for (var i = 0; i < 5; i++) {
+    var k = TRACKS[i];
+    rows += '<div class="tcaRow"><span class="i">0' + (i + 1) + '</span>' +
+      '<span class="t">' + esc(k.t) + '</span><span class="p">▶ ' + k.p + '</span></div>';
+  }
+  return '<div id="tcaFeat">' +
+    '<div class="tcaFHead">' +
+      '<div class="tcaAv">k</div>' +
+      '<div class="tcaFTitle"><div class="n">kiossé</div>' +
+      '<div class="m">moscow · hip-hop &amp; rap</div>' +
+      '<div class="a">музыка создателя шахты</div></div>' +
+      '<div class="tcaNum">01</div>' +
+    '</div>' +
+    '<div class="tcaDrop"><div class="lbl">★ новый сингл</div>' +
+      '<div class="trk">sell it</div>' +
+      '<div class="inf">1:16 · ▶ 155 · hip-hop &amp; rap</div></div>' +
+    '<div class="tcaChips">' +
+      '<span class="tcaChip">be yourself · альбом · 9 треков</span>' +
+      '<span class="tcaChip">★SsHhEe★ · EP · 3 трека</span>' +
+      '<span class="tcaChip">23 трека всего</span>' +
+    '</div>' +
+    '<div class="tcaList">' + rows + '</div>' +
+    '<div class="tcaBtns">' +
+      '<button class="tcaBtn pri" type="button" data-tca-open="1">слушать релизы ↗</button>' +
+      '<button class="tcaBtn gh" type="button" data-tca-copy="1">ссылка</button>' +
+    '</div>' +
+    '<div class="tcaFoot">новые дропы первыми — в tg-канале ↗</div>' +
+  '</div>';
+}
+function placeCard() {
+  if (document.getElementById('tcaFeat')) { return; }
+  var rw = document.getElementById('rwBody');
+  if (rw) {
+    if (rw.textContent.indexOf('Промокоды партнёров') < 0) { return; }
+    rw.insertAdjacentHTML('afterbegin', cardHTML());
+    return;
+  }
+  var anchor = document.getElementById('leagueList') || document.getElementById('upList');
+  if (anchor && anchor.parentNode) {
+    var tmp = document.createElement('div');
+    tmp.innerHTML = cardHTML();
+    anchor.parentNode.insertBefore(tmp.firstChild, anchor);
+    return;
+  }
+  var host = document.getElementById('cols') || document.getElementById('app');
+  if (host) { host.insertAdjacentHTML('beforeend', cardHTML()); }
+}
+
+/* ---- клики ---- */
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  if (!t || !t.closest) { return; }
+  if (t.closest('[data-tca-open]')) {
+    e.preventDefault(); e.stopPropagation();
+    openExt(SITE);
+    return;
+  }
+  if (t.closest('[data-tca-copy]')) {
+    e.preventDefault(); e.stopPropagation();
+    try { navigator.clipboard.writeText(SITE); } catch (err) { }
+    var b = t.closest('[data-tca-copy]');
+    var old = b.textContent;
+    b.textContent = 'скопировано ✔';
+    setTimeout(function () { b.textContent = old; }, 1600);
+    return;
+  }
+}, true);
+
+/* ---- запуск + самовосстановление ---- */
+function attachObserver() {
+  if (!window.MutationObserver) { return; }
+  var rw = document.getElementById('rwBody');
+  var target = rw || document.getElementById('cols') || document.getElementById('app');
+  if (!target) { return; }
+  try {
+    var mo = new MutationObserver(function () {
+      placeStrip();
+      placeCard();
+    });
+    mo.observe(target, { childList: true, subtree: true });
+  } catch (e) { }
+}
+function boot() {
+  if (!document.body) { setTimeout(boot, 200); return; }
+  placeStrip();
+  placeCard();
+  attachObserver();
+  setInterval(function () { placeStrip(); placeCard(); }, 4000);
+}
+boot();
+
+} catch (e) {
+  try { console.warn('kiosse banner:', e); } catch (e2) { }
+}
+})();
+</script>
+<!--/TC-KIOSSE-BANNER-->
 </body>
 </html>
