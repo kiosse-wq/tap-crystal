@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="tc-build" content="20261221084026">
+<meta name="tc-build" content="20261221085711">
 <title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2601,5 +2601,314 @@ function init() {
 init();
 })();
 </script>
+<!--TC-PARTNER-PATCH-->
+<style>
+#tcpWrap{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,3,12,.82);backdrop-filter:blur(8px)}
+#tcpWrap.on{display:flex}
+.tcpCard{width:min(94vw,420px);max-height:calc(100dvh - 48px);overflow-y:auto;border-radius:22px;background:linear-gradient(180deg,#1c1438,#120c26);border:1px solid rgba(167,139,250,.34);padding:20px;box-shadow:0 24px 80px rgba(0,0,0,.7);scrollbar-width:thin;scrollbar-color:#8b5cf6 rgba(139,92,246,.1)}
+.tcpCard::-webkit-scrollbar{width:8px}
+.tcpCard::-webkit-scrollbar-track{background:rgba(139,92,246,.08);border-radius:99px}
+.tcpCard::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#ff3da6);border-radius:99px}
+.tcpHead{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.tcpHead .tic{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#ff3da6);color:#fff;font-size:20px;font-weight:900}
+.tcpHead h3{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;flex:1;color:#f2ecff;margin:0}
+.tcpX{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;color:#a79ad0;background:rgba(139,92,246,.12);border:none;cursor:pointer;font-size:15px}
+.tcpSub{font-size:12px;color:#a79ad0;line-height:1.6;margin:0 0 4px}
+.tcpLbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#7c6fa8;margin:12px 0 5px}
+.tcpIn{width:100%;padding:11px 13px;border-radius:12px;background:rgba(8,5,18,.7);border:1px solid rgba(167,139,250,.34);color:#f2ecff;font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;outline:none;box-sizing:border-box}
+.tcpIn:focus{border-color:#22d3ee;box-shadow:0 0 14px rgba(34,211,238,.2)}
+.tcpIn.bad{border-color:#ff4d5e}
+.tcpErr{font-size:11px;color:#ff9aa4;margin-top:7px;min-height:15px;font-weight:700}
+.tcpPrev{margin-top:14px;padding:12px;border-radius:16px;background:rgba(22,16,46,.72);border:1px solid rgba(167,139,250,.18)}
+.tcpPrev .prow{display:flex;align-items:center;gap:10px}
+.tcpPrev .pav{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;font-family:'Unbounded',sans-serif;font-size:13px;font-weight:900;color:#fff}
+.tcpPrev b{display:block;font-size:13px;color:#f2ecff;word-break:break-word}
+.tcpPrev span{font-size:10.5px;color:#a79ad0;font-weight:700;word-break:break-word}
+.tcpCap{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#7c6fa8;margin-bottom:8px}
+.tcpBtns{display:flex;gap:9px;margin-top:16px}
+.tcpBtn{flex:1;padding:12px;border-radius:13px;font-weight:800;font-size:13.5px;border:none;cursor:pointer;font-family:'Manrope',sans-serif}
+.tcpBtn.pri{background:linear-gradient(135deg,#8b5cf6,#d946ef 55%,#ff3da6);color:#fff}
+.tcpBtn.pri:disabled{opacity:.5;cursor:default}
+.tcpBtn.gh{background:rgba(139,92,246,.12);border:1px solid rgba(167,139,250,.34);color:#a78bfa}
+.tcpOk{text-align:center;padding:6px 0}
+.tcpOk .tbig{font-size:44px;margin-bottom:6px;animation:tcpPop .5s cubic-bezier(.34,1.5,.64,1)}
+@keyframes tcpPop{from{transform:scale(.4);opacity:0}}
+.tcpOk b{display:block;font-family:'Unbounded',sans-serif;font-size:15px;color:#9ff0c4;margin-bottom:8px}
+.tcpOk p{font-size:12.5px;color:#a79ad0;line-height:1.6;margin:0 0 8px}
+.tcpCode{margin-top:10px;padding:10px;border-radius:11px;background:rgba(8,5,18,.7);border:1px dashed rgba(167,139,250,.34);font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#ffd58a;white-space:pre-wrap;text-align:left;line-height:1.5}
+.tcpBadge{display:inline-block;margin-top:4px;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:800;background:rgba(61,220,132,.14);border:1px solid rgba(61,220,132,.45);color:#9ff0c4}
+</style>
+<div id="tcpWrap"><div class="tcpCard" id="tcpCard"></div></div>
+<script>
+(function () {
+'use strict';
+try {
+
+var TG = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+var DB_U = 'https://qejyriberripxbfimkay.supabase.co';
+var DB_K = 'sb_publishable_MfxxeRAQAFCHhbvXm5yLCw__SNrO2R9';
+var BOT = 'https://t.me/ktistalgame_bot';
+var KEY = 'tc_partner_req';
+
+function openExt(url) {
+  if (!url) { return; }
+  url = String(url);
+  try {
+    if (TG && /^https?:\/\/t\.me\//i.test(url) && TG.openTelegramLink) { TG.openTelegramLink(url); return; }
+    if (TG && TG.openLink) { TG.openLink(url); return; }
+  } catch (e) { }
+  try { window.open(url, '_blank', 'noopener'); } catch (e) { }
+}
+window.open = function (u) { openExt(u); return null; };
+
+function loadReq() {
+  try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+}
+function saveReq(o) {
+  try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { }
+}
+function hue(s) {
+  var h = 0;
+  for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; }
+  return Math.abs(h) % 360;
+}
+function initials(s) {
+  var w = String(s).replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/);
+  var a = (w[0] || '?').charAt(0) || '?';
+  var b = w[1] ? w[1].charAt(0) : '';
+  return (a + b).toUpperCase();
+}
+function escH(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    if (c === '&') { return '&amp;'; }
+    if (c === '<') { return '&lt;'; }
+    if (c === '>') { return '&gt;'; }
+    if (c === '"') { return '&quot;'; }
+    return '&#39;';
+  });
+}
+function escA(s) { return escH(s); }
+function hslc(h, s, l) { return 'hsl(' + h + ',' + s + '%,' + l + '%)'; }
+function rid() {
+  return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+/* ---- подсветка карточки партнёра в игре ---- */
+function enhance() {
+  var body = document.getElementById('rwBody');
+  if (!body) { return; }
+  var cards = body.querySelectorAll('.pcard');
+  for (var i = 0; i < cards.length; i++) {
+    var c = cards[i];
+    if (c.getAttribute('data-tcp') === '1') { continue; }
+    if (c.textContent.indexOf('Свободный слот партнёра') < 0) { continue; }
+    c.setAttribute('data-tcp', '1');
+    var act = c.querySelector('.pact');
+    if (!act) { continue; }
+    var st = loadReq();
+    if (st && st.status === 'sent') {
+      act.innerHTML = '<button class="pbtn2 ghost" type="button" data-tcp-view="1">Заявка отправлена ✔</button>';
+    } else if (st && st.status === 'local') {
+      act.innerHTML = '<button class="pbtn2" type="button" data-tcp-view="1">Доотправить заявку →</button>';
+    } else {
+      act.innerHTML = '<button class="pbtn2" type="button" data-tcp-open="1">Стать партнёром</button>';
+    }
+  }
+}
+
+/* ---- модалка ---- */
+var wrap = document.getElementById('tcpWrap');
+var card = document.getElementById('tcpCard');
+var draft = { brand: '', url: '', offer: '', contact: '' };
+
+function closeForm() {
+  wrap.classList.remove('on');
+  try { if (TG && TG.BackButton) { TG.BackButton.hide(); } } catch (e) { }
+}
+function openForm() {
+  var st = loadReq();
+  if (st && st.data) { draft = { brand: st.data.brand, url: st.data.url, offer: st.data.offer, contact: st.data.contact }; }
+  if (st && (st.status === 'sent' || st.status === 'local')) { renderResult(st); }
+  else { renderForm(); }
+  wrap.classList.add('on');
+  try { if (TG && TG.BackButton) { TG.BackButton.show(); } } catch (e) { }
+}
+function headHTML(title, icon) {
+  return '<div class="tcpHead"><div class="tic">' + icon + '</div><h3>' + title + '</h3>' +
+    '<button class="tcpX" type="button" data-tcp-close="1">✕</button></div>';
+}
+function previewHTML() {
+  var b = draft.brand.trim() || 'Твой бренд';
+  var o = draft.offer.trim() || 'Что предлагаешь игрокам';
+  var h = hue(b);
+  var grad = 'linear-gradient(135deg,' + hslc(h, 80, 55) + ',' + hslc((h + 40) % 360, 80, 42) + ')';
+  return '<div class="tcpPrev"><div class="tcpCap">ТАК БУДЕТ ВЫГЛЯДЕТЬ В ИГРЕ</div>' +
+    '<div class="prow"><div class="pav" style="background:' + grad + '">' + escH(initials(b)) + '</div>' +
+    '<div style="min-width:0"><b>' + escH(o) + '</b><span>' + escH(b) + '</span></div></div></div>';
+}
+function renderForm() {
+  card.innerHTML = headHTML('Стать партнёром', '+') +
+    '<p class="tcpSub">Твой канал или магазин появится в разделе «Партнёры» у всех игроков. Заполни заявку — она уйдёт владельцу шахты.</p>' +
+    '<label class="tcpLbl">НАЗВАНИЕ / БРЕНД</label>' +
+    '<input class="tcpIn" id="tcpBrand" maxlength="40" placeholder="Крипто-Лавка" value="' + escA(draft.brand) + '">' +
+    '<label class="tcpLbl">ССЫЛКА НА КАНАЛ ИЛИ МАГАЗИН</label>' +
+    '<input class="tcpIn" id="tcpUrl" maxlength="200" placeholder="https://t.me/твой_канал" value="' + escA(draft.url) + '">' +
+    '<label class="tcpLbl">ЧТО ПРЕДЛАГАЕШЬ ИГРОКАМ</label>' +
+    '<input class="tcpIn" id="tcpOffer" maxlength="60" placeholder="Скидка 20% на всё" value="' + escA(draft.offer) + '">' +
+    '<label class="tcpLbl">КОНТАКТ ДЛЯ СВЯЗИ</label>' +
+    '<input class="tcpIn" id="tcpContact" maxlength="60" placeholder="@username или почта" value="' + escA(draft.contact) + '">' +
+    '<div class="tcpErr" id="tcpErr"></div>' +
+    previewHTML() +
+    '<div class="tcpBtns"><button class="tcpBtn gh" type="button" data-tcp-close="1">Отмена</button>' +
+    '<button class="tcpBtn pri" type="button" id="tcpSend">Отправить заявку</button></div>';
+  var ids = ['tcpBrand', 'tcpUrl', 'tcpOffer', 'tcpContact'];
+  var keys = ['brand', 'url', 'offer', 'contact'];
+  for (var i = 0; i < ids.length; i++) {
+    (function (id, k) {
+      var el = document.getElementById(id);
+      el.addEventListener('input', function () {
+        draft[k] = el.value;
+        el.classList.remove('bad');
+        var pv = card.querySelector('.tcpPrev');
+        if (pv) { pv.outerHTML = previewHTML(); }
+      });
+    })(ids[i], keys[i]);
+  }
+  document.getElementById('tcpSend').addEventListener('click', submit);
+}
+function validate() {
+  var err = '';
+  var bad = null;
+  if (draft.brand.trim().length < 2) { err = 'Укажи название (минимум 2 символа)'; bad = 'tcpBrand'; }
+  else if (!/^(https?:\/\/|t\.me\/|@)/i.test(draft.url.trim())) { err = 'Ссылка должна начинаться с https://, t.me/ или @'; bad = 'tcpUrl'; }
+  else if (draft.offer.trim().length < 3) { err = 'Опиши предложение для игроков'; bad = 'tcpOffer'; }
+  else if (draft.contact.trim().length < 3) { err = 'Оставь контакт для связи'; bad = 'tcpContact'; }
+  document.getElementById('tcpErr').textContent = err;
+  if (bad) {
+    var el = document.getElementById(bad);
+    el.classList.add('bad');
+    el.focus();
+    return false;
+  }
+  return true;
+}
+function payload() {
+  return {
+    id: rid(),
+    brand: draft.brand.trim().slice(0, 40),
+    url: draft.url.trim().slice(0, 200),
+    offer: draft.offer.trim().slice(0, 60),
+    contact: draft.contact.trim().slice(0, 60)
+  };
+}
+function asText(d) {
+  return 'Заявка партнёра\nБренд: ' + d.brand + '\nСсылка: ' + d.url + '\nПредложение: ' + d.offer + '\nКонтакт: ' + d.contact + '\nID: ' + d.id;
+}
+function submit() {
+  if (!validate()) { return; }
+  var btn = document.getElementById('tcpSend');
+  btn.disabled = true;
+  btn.textContent = 'Отправляю…';
+  var d = payload();
+  var headers = { 'apikey': DB_K, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' };
+  if (DB_K.indexOf('eyJ') === 0) { headers.Authorization = 'Bearer ' + DB_K; }
+  fetch(DB_U + '/rest/v1/partner_requests', {
+    method: 'POST', headers: headers, body: JSON.stringify([d])
+  }).then(function (r) {
+    var st = { status: r.ok ? 'sent' : 'local', data: d, at: Date.now() };
+    saveReq(st);
+    renderResult(st);
+    enhance();
+  }).catch(function () {
+    var st = { status: 'local', data: d, at: Date.now() };
+    saveReq(st);
+    renderResult(st);
+    enhance();
+  });
+}
+function renderResult(st) {
+  var d = st.data;
+  if (st.status === 'sent') {
+    card.innerHTML = headHTML('Заявка ушла', '✓') +
+      '<div class="tcpOk"><div class="tbig">🤝</div><b>Заявка отправлена</b>' +
+      '<p>Владелец шахты увидит её и свяжется с тобой по контакту <b style="color:#e9defc">' + escH(d.contact) + '</b>.</p>' +
+      '<span class="tcpBadge">ID ' + escH(d.id) + '</span></div>' +
+      previewFrom(d) +
+      '<div class="tcpBtns"><button class="tcpBtn gh" type="button" data-tcp-edit="1">Изменить</button>' +
+      '<button class="tcpBtn pri" type="button" data-tcp-close="1">Готово</button></div>';
+  } else {
+    card.innerHTML = headHTML('Заявка готова', '!') +
+      '<div class="tcpOk"><div class="tbig">📋</div><b>Осталось отправить</b>' +
+      '<p>База заявок сейчас недоступна, поэтому заявка сохранена на устройстве. Скопируй её и отправь в чат бота — это займёт 5 секунд.</p></div>' +
+      '<div class="tcpCode" id="tcpTxt">' + escH(asText(d)) + '</div>' +
+      '<div class="tcpBtns"><button class="tcpBtn gh" type="button" data-tcp-edit="1">Изменить</button>' +
+      '<button class="tcpBtn pri" type="button" data-tcp-copy="1">Скопировать</button></div>' +
+      '<div class="tcpBtns"><button class="tcpBtn pri" type="button" data-tcp-bot="1">Открыть чат бота</button></div>';
+  }
+}
+function previewFrom(d) {
+  var h = hue(d.brand);
+  var grad = 'linear-gradient(135deg,' + hslc(h, 80, 55) + ',' + hslc((h + 40) % 360, 80, 42) + ')';
+  return '<div class="tcpPrev"><div class="tcpCap">КАРТОЧКА ПАРТНЁРА</div>' +
+    '<div class="prow"><div class="pav" style="background:' + grad + '">' + escH(initials(d.brand)) + '</div>' +
+    '<div style="min-width:0"><b>' + escH(d.offer) + '</b><span>' + escH(d.brand) + '</span></div></div></div>';
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  if (!t || !t.closest) { return; }
+  if (t.closest('[data-tcp-open]') || t.closest('[data-tcp-view]')) {
+    e.preventDefault(); e.stopPropagation(); openForm(); return;
+  }
+  if (t.closest('[data-tcp-close]')) { e.preventDefault(); e.stopPropagation(); closeForm(); return; }
+  if (t.closest('[data-tcp-edit]')) {
+    e.preventDefault(); e.stopPropagation();
+    var st = loadReq();
+    if (st) { st.status = 'draft'; saveReq(st); }
+    renderForm(); enhance(); return;
+  }
+  if (t.closest('[data-tcp-copy]')) {
+    e.preventDefault(); e.stopPropagation();
+    var s = loadReq();
+    if (s) {
+      try { navigator.clipboard.writeText(asText(s.data)); } catch (err) { }
+      var b = t.closest('[data-tcp-copy]');
+      b.textContent = 'Скопировано ✔';
+    }
+    return;
+  }
+  if (t.closest('[data-tcp-bot]')) {
+    e.preventDefault(); e.stopPropagation();
+    var s2 = loadReq();
+    if (s2) { try { navigator.clipboard.writeText(asText(s2.data)); } catch (err) { } }
+    openExt(BOT);
+    return;
+  }
+}, true);
+
+wrap.addEventListener('click', function (e) { if (e.target === wrap) { closeForm(); } });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && wrap.classList.contains('on')) { closeForm(); }
+});
+try { if (TG && TG.BackButton) { TG.BackButton.onClick(function () { if (wrap.classList.contains('on')) { closeForm(); } }); } } catch (e) { }
+
+function boot() {
+  var b = document.getElementById('rwBody');
+  if (!b) { setTimeout(boot, 400); return; }
+  try {
+    var mo = new MutationObserver(function () { enhance(); });
+    mo.observe(b, { childList: true, subtree: true });
+  } catch (e) { }
+  enhance();
+}
+boot();
+
+} catch (e) {
+  var box = document.getElementById('err');
+  if (box) { box.style.display = 'block'; box.textContent = 'PARTNER PATCH: ' + e.message; }
+}
+})();
+</script>
+<!--/TC-PARTNER-PATCH-->
 </body>
 </html>
