@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="tc-build" content="20261221190129">
+<meta name="tc-build" content="20261221190418">
 <title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2681,6 +2681,9 @@ init();
 .tcfSw.on{background:rgba(61,220,132,.16);border-color:rgba(61,220,132,.5);color:#9ff0c4}
 #tcfRev{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:200;padding:8px 14px;border-radius:99px;background:rgba(61,220,132,.16);border:1px solid rgba(61,220,132,.5);color:#9ff0c4;font-family:'Manrope',system-ui,sans-serif;font-size:11.5px;font-weight:800;display:none}
 @media(max-height:560px){#tcfBar.inline{display:none}}
+#tcfDot{position:fixed;right:8px;bottom:74px;z-index:46;width:34px;height:34px;border-radius:50%;display:none;place-items:center;background:rgba(21,11,3,.85);border:1px solid rgba(255,106,0,.5);color:#ff8a2b;font-size:15px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.5);opacity:.9}
+#tcfDot.on{display:grid}
+#tcfDot:active{transform:scale(.9)}
 </style>
 <script>
 (function(){'use strict';
@@ -2833,6 +2836,8 @@ var fpsLoop=S(function(now){requestAnimationFrame(fpsLoop);fC++;if(now-fT>=1000)
 var auto=S(function(){if(!F.autoOn||F.auto<=0||document.hidden)return;var st=E('stage');if(!st||!st.offsetParent)return;var r=st.getBoundingClientRect();if(r.width<10)return;var x=r.left+r.width*(0.5+(Math.random()-0.5)*0.25),y=r.top+r.height*(0.45+(Math.random()-0.5)*0.2),ev;
 try{ev=new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0,pointerId:1,pointerType:'touch'});}catch(e){ev=new MouseEvent('mousedown',{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0});}
 st.dispatchEvent(ev);F.auto=Math.max(0,F.auto-0.25);if(Math.floor(F.auto)%5===0)sv(FK,F);badge();});
+function mkDot(){if(E('tcfDot'))return;var d=document.createElement('button');d.id='tcfDot';d.type='button';d.setAttribute('data-a','openfg');d.setAttribute('aria-label','Кузница');d.textContent='⚒';document.body.appendChild(d);}
+function syncBar(){var b=E('tcfBar');if(b)b.style.display=F.set.bar?'':'none';var d=E('tcfDot');if(!d){mkDot();d=E('tcfDot');}if(d){d.classList.toggle('on',!F.set.bar);var tb=E('tabbar');var h=(tb&&tb.offsetParent)?tb.offsetHeight:0;d.style.bottom=(h+8)+'px';}}
 function build(){
   if(E('tcfBar'))return;
   var m=document.createElement('div');m.id='tcfBar';
@@ -2840,7 +2845,7 @@ function build(){
   var app=E('app'),bar=E('tabbar');
   if(app){if(bar&&bar.parentNode===app)app.insertBefore(m,bar);else app.appendChild(m);m.className='inline';}
   else{document.body.appendChild(m);m.className='fixed';}
-  if(!F.set.bar)m.style.display='none';
+  mkDot();syncBar();
   var st=document.createElement('div');st.id='tcfSt';st.className='tcfOv';
   st.innerHTML='<div class="tcfS or"><div class="tcfH"><div class="hi">🎨</div><h3>Стиль профиля</h3><button class="tcfX" data-a="closest">✕</button></div><div class="tcfSeg" id="tcfStSeg"><button data-stab="av" class="on">Аватары</button><button data-stab="fr">Рамки</button><button data-stab="co">Цвета</button><button data-stab="bn">Баннеры</button></div><div class="tcfBd" id="tcfStBody"></div></div>';
   document.body.appendChild(st);
@@ -2849,7 +2854,7 @@ function build(){
   document.body.appendChild(ov);
 }
 document.addEventListener('click',S(function(e){
-  var t=e.target;if(!t||!t.closest)return;if(!t.closest('#tcfOv')&&!t.closest('#tcfSt')&&!t.closest('#tcfBar'))return;if(!t.closest('#tcfOv')&&!t.closest('#tcfSt')&&!t.closest('#tcfBar'))return;
+  var t=e.target;if(!t||!t.closest)return;if(!t.closest('#tcfOv')&&!t.closest('#tcfSt')&&!t.closest('#tcfBar')&&!t.closest('#tcfDot'))return;if(!t.closest('#tcfOv')&&!t.closest('#tcfSt')&&!t.closest('#tcfBar')&&!t.closest('#tcfDot'))return;
   var a=t.closest('[data-a]');
   if(a){var k=a.getAttribute('data-a');e.preventDefault();e.stopPropagation();
     if(k==='openfg'){fgOpen=true;E('tcfOv').classList.add('on');renderFg();}
@@ -2864,7 +2869,7 @@ document.addEventListener('click',S(function(e){
   if(ft){e.preventDefault();e.stopPropagation();fgTab=ft.getAttribute('data-ftab');var s2=document.querySelectorAll('#tcfSeg button');for(var j=0;j<s2.length;j++)s2[j].classList.toggle('on',s2[j]===ft);renderFg();return;}
   var se=t.closest('[data-set]');
   if(se){e.preventDefault();e.stopPropagation();var key=se.getAttribute('data-set');
-    if(key==='bar'){F.set.bar=!F.set.bar;var b=E('tcfBar');if(b)b.style.display=F.set.bar?'':'none';}
+    if(key==='bar'){F.set.bar=!F.set.bar;syncBar();say(F.set.bar?'Полоска включена':'Полоска скрыта. Вернуть: кнопка-люк в углу');}
     else if(key==='fps'){F.set.fps=!F.set.fps;}
     else if(key==='autoOn'){F.autoOn=!F.autoOn;}
     else if(key==='win'){F.set.win=F.set.win===300?600:(F.set.win===600?120:300);}
@@ -2894,7 +2899,7 @@ function boot(){
     tmr.push(setInterval(auto,250));
     tmr.push(setInterval(scan,2000));
     tmr.push(setInterval(fetchOn,15000));
-    tmr.push(setInterval(S(function(){look();badge();decorate();if(!E('tcfBar'))build();}),4000));
+    tmr.push(setInterval(S(function(){look();badge();decorate();if(!E('tcfBar'))build();syncBar();}),4000));
   }catch(e){
     fails++;
     if(fails>2){for(var i=0;i<tmr.length;i++)clearInterval(tmr[i]);if(mo){try{mo.disconnect();}catch(e2){}}['tcfBar','tcfOv','tcfSt'].forEach(function(id){var n=E(id);if(n&&n.parentNode)n.parentNode.removeChild(n);});}
