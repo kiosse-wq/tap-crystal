@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="tc-build" content="20261223023802">
+<meta name="tc-build" content="20261223024238">
 <title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3526,57 +3526,91 @@ setInterval(qGuard,2000);
 })();
 </script>
 <!--/TC-RESCUE-->
-<!--TC-IOSEX-->
+<!--TC-UNIVERSAL-->
 <style>
-/* iOS: убиваем дорогие GPU-операции */
-.aur{filter:none!important;mix-blend-mode:normal!important;opacity:.75!important}
-.aur.a1{background:radial-gradient(closest-side,hsla(262,92%,58%,.28),transparent 72%)!important}
-.aur.a2{background:radial-gradient(closest-side,hsla(190,95%,55%,.16),hsla(320,95%,55%,.10) 55%,transparent 72%)!important}
-#topbar,#tabbar,.toast{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-color:rgba(11,8,24,.96)!important}
-#tcfBar,#tcfMini{backdrop-filter:none!important;background-color:rgba(10,6,3,.98)!important}
-#modal,#rw,#tcfOv,#tcfPl,#tcfSt{backdrop-filter:none!important;background-color:rgba(4,2,8,.96)!important}
-.tchip,.rchip{backdrop-filter:none!important;background-color:rgba(10,7,22,.88)!important}
+/* Универсальная оптимизация: убиваем дорогие GPU-операции на мобильных */
+body.tcf-mobile .aur{filter:none!important;mix-blend-mode:normal!important;opacity:.7!important}
+body.tcf-mobile #topbar,body.tcf-mobile #tabbar,body.tcf-mobile .toast,body.tcf-mobile #tcfBar,body.tcf-mobile #tcfMini,body.tcf-mobile #modal,body.tcf-mobile #rw,body.tcf-mobile #tcfOv,body.tcf-mobile #tcfPl,body.tcf-mobile #tcfSt,body.tcf-mobile .tchip,body.tcf-mobile .rchip{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-color:rgba(11,8,24,.96)!important}
+body.tcf-mobile #cvBg,body.tcf-mobile #cvFx,body.tcf-mobile #cvGame{will-change:auto!important}
 </style>
 <script>
 (function(){
 'use strict';
-var isIOS=/iP(hone|ad|od)/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
-if(!isIOS){return;}
-/* DPR 1 на iOS: canvas в 9 раз меньше нагрузка */
 try{
-  var dpr=Object.getOwnPropertyDescriptor(window,'devicePixelRatio');
-  if(dpr&&dpr.get){
-    var orig=dpr.get.bind(window);
-    Object.defineProperty(window,'devicePixelRatio',{
-      get:function(){return Math.min(orig(),1);},
-      configurable:true
-    });
-  }
-}catch(e){}
-/* Лимит 60 fps через setTimeout (безопасно на iOS) */
-try{
-  var nat=window.requestAnimationFrame.bind(window);
-  var last=0;
-  window.requestAnimationFrame=function(cb){
-    var now=Date.now();
-    if(now-last<16){return setTimeout(function(){cb(now);},16-(now-last));}
-    last=now;
-    return nat(cb);
-  };
-}catch(e){}
-/* Меньше частиц на iOS */
-try{
-  var keys=['tapcrystal_v6','tapcrystal_v5','tapcrystal_v4','tapcrystal_v3','tapcrystal_v2'];
-  for(var i=0;i<keys.length;i++){
-    var raw=localStorage.getItem(keys[i]);
-    if(!raw)continue;
-    var d=JSON.parse(raw);
-    if(d&&d.q!=='low'){d.q='low';localStorage.setItem(keys[i],JSON.stringify(d));}
-    break;
-  }
-}catch(e){}
+var ua=navigator.userAgent||'';
+var isIOS=/iP(hone|ad|od)/i.test(ua)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+var isAndroid=/Android/i.test(ua);
+var isMobile=isIOS||isAndroid;
+var isDesktop=!isMobile;
+
+if(isMobile){
+  document.body.classList.add('tcf-mobile');
+  
+  /* Принудительно low quality на мобильных */
+  try{
+    var keys=['tapcrystal_v6','tapcrystal_v5','tapcrystal_v4','tapcrystal_v3','tapcrystal_v2'];
+    for(var i=0;i<keys.length;i++){
+      var raw=localStorage.getItem(keys[i]);
+      if(!raw)continue;
+      var d=JSON.parse(raw);
+      if(d&&d.q!=='low'){d.q='low';localStorage.setItem(keys[i],JSON.stringify(d));}
+      break;
+    }
+  }catch(e){}
+  
+  /* Ограничиваем DPR до 1 на мобильных (canvas в 9 раз меньше пикселей) */
+  try{
+    var origDPR=window.devicePixelRatio;
+    if(origDPR>1){
+      Object.defineProperty(window,'devicePixelRatio',{
+        get:function(){return 1;},
+        configurable:true,
+        enumerable:true
+      });
+      /* Пересоздаём canvas с новым DPR */
+      setTimeout(function(){
+        var ev=new Event('resize');
+        window.dispatchEvent(ev);
+      },100);
+    }
+  }catch(e){}
+  
+  /* Лимит 60fps через wrapper (безопасно, не ломает rAF цепочку) */
+  try{
+    var nat=window.requestAnimationFrame.bind(window);
+    var lastTime=0;
+    var interval=1000/60;
+    window.requestAnimationFrame=function(cb){
+      return nat(function(time){
+        if(time-lastTime>=interval){
+          lastTime=time;
+          cb(time);
+        }else{
+          /* Пропускаем кадр, но не убиваем цепочку */
+          window.requestAnimationFrame(cb);
+        }
+      });
+    };
+  }catch(e){}
+  
+  /* Убираем тяжёлые CSS анимации на мобильных */
+  try{
+    var style=document.createElement('style');
+    style.textContent='.aur{animation-duration:40s!important}#gem{animation:none!important}#spec{animation:none!important}#core{animation:none!important}.orb{animation-duration:14s!important}';
+    document.head.appendChild(style);
+  }catch(e){}
+}
+
+/* Индикатор режима (только для отладки, скрыт в проде) */
+if(window.location.search.indexOf('debug')>=0){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;top:0;left:0;z-index:9999;padding:4px 8px;background:rgba(0,0,0,.8);color:#0f0;font:10px monospace';
+  d.textContent=(isIOS?'iOS':isAndroid?'Android':'Desktop')+' | DPR:'+window.devicePixelRatio+' | q:'+(isMobile?'low':'high');
+  document.body.appendChild(d);
+}
+}catch(e){try{console.warn('universal:',e);}catch(e2){}}
 })();
 </script>
-<!--/TC-IOSEX-->
+<!--/TC-UNIVERSAL-->
 </body>
 </html>
