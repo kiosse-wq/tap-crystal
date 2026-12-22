@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="tc-build" content="20261221205434">
+<meta name="tc-build" content="20261223021133">
 <title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2909,106 +2909,6 @@ boot();
 })();
 </script>
 <!--/TC-FORGE-->
-<!--TC-MOBOPT-->
-<style>
-/* тепло: убираем дорогие GPU-эффекты, вид сохраняется градиентами */
-.aur{filter:none!important;mix-blend-mode:normal!important;opacity:.9;will-change:transform}
-#topbar,#tabbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(11,8,24,.94)!important}
-#tcfBar,#tcfMini,#tcaStrip{backdrop-filter:none!important;background-color:rgba(10,6,3,.97)!important}
-.toast{backdrop-filter:none!important;background:rgba(20,14,42,.97)!important}
-#modal,#rw,#tcfOv,#tcfPl,#tcfSt{backdrop-filter:none!important;background:rgba(4,2,8,.93)!important}
-#gem{filter:none!important}
-#gemWrap .bob,#gem,#glow,#ring,.orb,#cvFx,#cvBg,#cvGame{will-change:auto!important}
-.tchip,.rchip{backdrop-filter:none!important;background:rgba(10,7,22,.82)!important}
-/* ультра-блики только когда есть запас кадров */
-body.tcf-ultra #glow{animation-duration:2.2s!important}
-body.tcf-ultra .orb{opacity:1!important;filter:drop-shadow(0 0 6px currentColor)}
-body.tcf-ultra #spec{animation-duration:3.2s!important}
-</style>
-<script>
-(function(){
-'use strict';
-try{
-var nat=window.requestAnimationFrame?window.requestAnimationFrame.bind(window):null;
-if(!nat){return;}
-var TARGETS=[60,30,20];
-var step=(navigator.deviceMemory&&navigator.deviceMemory<=4)?1:0;
-var target=TARGETS[step];
-var enabled=true,queue=[],ids={},idc=1,last=0;
-var dCount=0,dTime=performance.now(),deliv=60;
-var lowSince=0,highSince=0,ultraSince=0,badSince=0;
-var idleSince=Date.now();
-function curTarget(){
-  if(step===0&&Date.now()-idleSince>30000){return 30;}
-  return TARGETS[step];
-}
-function flush(ts){
-  var q=queue;queue=[];
-  last=ts;
-  dCount++;
-  for(var i=0;i<q.length;i++){
-    var e=q[i];
-    if(!e||e.dead){continue;}
-    delete ids[e.id];
-    try{e.cb(ts);}catch(err){}
-  }
-  var pr=document.querySelector('#tcfPerf .r');
-  if(pr){pr.textContent=target+' fps · '+(document.body.classList.contains('tcf-ultra')?'ультра':'авто');}
-}
-function driver(ts){
-  if(!enabled){return;}
-  nat(driver);
-  var iv=1000/target;
-  if(ts-last<iv-1){return;}
-  last=ts-((ts-last)%iv);
-  flush(ts);
-}
-window.requestAnimationFrame=function(cb){
-  if(!enabled){return nat(cb);}
-  var id=idc++;
-  var e={cb:cb,id:id};
-  ids[id]=e;queue.push(e);
-  return id;
-};
-window.cancelAnimationFrame=function(id){
-  var e=ids[id];
-  if(e){e.dead=true;delete ids[id];}
-};
-function disable(){
-  enabled=false;
-  window.requestAnimationFrame=nat;
-  var q=queue;queue=[];
-  for(var i=0;i<q.length;i++){if(q[i]&&!q[i].dead){nat(q[i].cb);}}
-}
-setInterval(function(){
-  if(!enabled){return;}
-  var now=performance.now();
-  deliv=dCount*1000/Math.max(1,now-dTime);
-  dCount=0;dTime=now;
-  target=curTarget();
-  var pn=Date.now();
-  if(deliv<12){if(!badSince){badSince=pn;}if(pn-badSince>4000){disable();}return;}
-  badSince=0;
-  if(deliv<24){if(!lowSince){lowSince=pn;}highSince=0;if(pn-lowSince>2500&&step<2){step++;lowSince=0;document.body.classList.remove('tcf-ultra');}}
-  else if(deliv<40&&step<2){if(!lowSince){lowSince=pn;}highSince=0;if(pn-lowSince>3500){step++;lowSince=0;document.body.classList.remove('tcf-ultra');}}
-  else{
-    lowSince=0;
-    if(deliv>=target-2&&step>0){if(!highSince){highSince=pn;}if(pn-highSince>6000){step--;highSince=0;}}
-    else{highSince=0;}
-    if(step===0&&deliv>=57){if(!ultraSince){ultraSince=pn;}if(pn-ultraSince>8000){document.body.classList.add('tcf-ultra');}}
-    else{ultraSince=0;if(step>0){document.body.classList.remove('tcf-ultra');}}
-  }
-  target=curTarget();
-},1000);
-function wake(){idleSince=Date.now();}
-window.addEventListener('pointerdown',wake,{capture:true,passive:true});
-window.addEventListener('keydown',wake,{capture:true,passive:true});
-document.addEventListener('visibilitychange',function(){if(!document.hidden){dTime=performance.now();dCount=0;}});
-nat(driver);
-}catch(e){try{console.warn('mobopt:',e);}catch(e2){}}
-})();
-</script>
-<!--/TC-MOBOPT-->
 <!--TC-STYLE2-->
 <style>
 #toasts{z-index:210!important}
