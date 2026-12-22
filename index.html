@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="tc-build" content="20261223023207">
+<meta name="tc-build" content="20261223023500">
 <title>Тап-кристалл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3526,5 +3526,57 @@ setInterval(qGuard,2000);
 })();
 </script>
 <!--/TC-RESCUE-->
+<!--TC-IOSEX-->
+<style>
+/* iOS: убиваем дорогие GPU-операции */
+.aur{filter:none!important;mix-blend-mode:normal!important;opacity:.75!important}
+.aur.a1{background:radial-gradient(closest-side,hsla(262,92%,58%,.28),transparent 72%)!important}
+.aur.a2{background:radial-gradient(closest-side,hsla(190,95%,55%,.16),hsla(320,95%,55%,.10) 55%,transparent 72%)!important}
+#topbar,#tabbar,.toast{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-color:rgba(11,8,24,.96)!important}
+#tcfBar,#tcfMini{backdrop-filter:none!important;background-color:rgba(10,6,3,.98)!important}
+#modal,#rw,#tcfOv,#tcfPl,#tcfSt{backdrop-filter:none!important;background-color:rgba(4,2,8,.96)!important}
+.tchip,.rchip{backdrop-filter:none!important;background-color:rgba(10,7,22,.88)!important}
+</style>
+<script>
+(function(){
+'use strict';
+var isIOS=/iP(hone|ad|od)/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+if(!isIOS){return;}
+/* DPR 1 на iOS: canvas в 9 раз меньше нагрузка */
+try{
+  var dpr=Object.getOwnPropertyDescriptor(window,'devicePixelRatio');
+  if(dpr&&dpr.get){
+    var orig=dpr.get.bind(window);
+    Object.defineProperty(window,'devicePixelRatio',{
+      get:function(){return Math.min(orig(),1);},
+      configurable:true
+    });
+  }
+}catch(e){}
+/* Лимит 60 fps через setTimeout (безопасно на iOS) */
+try{
+  var nat=window.requestAnimationFrame.bind(window);
+  var last=0;
+  window.requestAnimationFrame=function(cb){
+    var now=Date.now();
+    if(now-last<16){return setTimeout(function(){cb(now);},16-(now-last));}
+    last=now;
+    return nat(cb);
+  };
+}catch(e){}
+/* Меньше частиц на iOS */
+try{
+  var keys=['tapcrystal_v6','tapcrystal_v5','tapcrystal_v4','tapcrystal_v3','tapcrystal_v2'];
+  for(var i=0;i<keys.length;i++){
+    var raw=localStorage.getItem(keys[i]);
+    if(!raw)continue;
+    var d=JSON.parse(raw);
+    if(d&&d.q!=='low'){d.q='low';localStorage.setItem(keys[i],JSON.stringify(d));}
+    break;
+  }
+}catch(e){}
+})();
+</script>
+<!--/TC-IOSEX-->
 </body>
 </html>
